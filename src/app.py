@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 import requests
 import uuid
@@ -10,7 +11,9 @@ st.write("اسألني أي شيء عن مستندات الشركة!")
 
 # 2. إعدادات الاتصال
 # غيّر البورت لـ 8000 إذا كنت تشغل من Docker، أو 5000 إذا uvicorn مباشر
-FASTAPI_HOST = "http://localhost:8000"
+FASTAPI_HOST = os.getenv("MINIRAG_API_URL", "http://localhost:8000")
+# Must match API_KEY on the server; set it before launching Streamlit.
+MINIRAG_API_KEY = os.getenv("MINIRAG_API_KEY", "")
 
 # ==============  Sidebar ==============
 st.sidebar.header("⚙️ الإعدادات")
@@ -96,6 +99,7 @@ if prompt := st.chat_input("بماذا يمكنني مساعدتك اليوم؟"
                 # نرسل session_id والباك إند يتكفل بجلب الذاكرة من قاعدة البيانات
                 response = requests.post(
                     api_url,
+                    headers={"X-API-Key": MINIRAG_API_KEY},
                     json={
                         "text": prompt, 
                         "limit": 5,
@@ -123,6 +127,8 @@ if prompt := st.chat_input("بماذا يمكنني مساعدتك اليوم؟"
                         "content": answer,
                         "sources": full_prompt if full_prompt else None
                     })
+                elif response.status_code in (401, 503):
+                    st.error("🔒 السيرفر رفض الطلب: تأكد من ضبط MINIRAG_API_KEY بنفس قيمة API_KEY على السيرفر.")
                 else:
                     error_detail = response.json().get("signal", response.status_code)
                     st.error(f"حدث خطأ في السيرفر: {error_detail}")

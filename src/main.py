@@ -1,6 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends
 from routes import base, data, nlp, whatsapp
 from helpers.config import get_setting
+from helpers.security import require_api_key
 from stores.llm.LLMProviderFactory import LLMProviderFactory
 from stores.vectordb.VectorDBProviderFactory import VectorDBProviderFactory
 from stores.llm.templates.template_parser import TemplateParser
@@ -10,7 +11,14 @@ from sqlalchemy.orm import sessionmaker
 #import metrics setup
 from utils.metrics import setup_metrics
 
-app = FastAPI()
+_docs_enabled = get_setting().ENABLE_DOCS
+
+# Interactive docs list every endpoint; keep them off in production.
+app = FastAPI(
+    docs_url="/docs" if _docs_enabled else None,
+    redoc_url="/redoc" if _docs_enabled else None,
+    openapi_url="/openapi.json" if _docs_enabled else None,
+)
 
 setup_metrics(app)
 
@@ -73,7 +81,12 @@ app.on_event("shutdown")(shutdown_span)
 
 
 
+# Public: health/info endpoint.
 app.include_router(base.base_router)
-app.include_router(data.data_router)
-app.include_router(nlp.nlp_router)
+
+# Protected: anything that uploads, deletes, indexes or spends LLM credits.
+app.include_router(data.data_router, dependencies=[Depends(require_api_key)])
+app.include_router(nlp.nlp_router, dependencies=[Depends(require_api_key)])
+
+# Meta cannot send our API key; the webhook is protected by Meta's signature instead.
 app.include_router(whatsapp.whatsapp_router)

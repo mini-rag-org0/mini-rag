@@ -298,10 +298,10 @@ More critically, the deprecated `app.on_event("startup")` API (line 69–70 of `
 
 Production secrets are **hardcoded in a tracked file**:
 ```
-OPENAI_API_KEY = "sk-proj-qVnb0zlrj4EGU83APi..."
-COHERE_API_KEY = "Pv4ZW2hcxVQrjrNd7Oh..."
-WHATSAPP_API_TOKEN=EAAObkWpktEABO...
-POSTGRES_PASSWORD="248e5678"
+OPENAI_API_KEY = "<redacted>"
+COHERE_API_KEY = "<redacted>"
+WHATSAPP_API_TOKEN=<redacted>
+POSTGRES_PASSWORD="<redacted>"
 ```
 
 These keys are fully exposed in the git history. Anyone with repo access has full control of the OpenAI account, Cohere account, WhatsApp Business account, and database.

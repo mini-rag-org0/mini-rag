@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Request, BackgroundTasks, HTTPException, status
 from fastapi.responses import PlainTextResponse, JSONResponse
 from helpers.config import get_setting
+from helpers.security import is_valid_meta_signature
 from services.whatsapp_service import WhatsAppService
 from models.ProjectModel import ProjectModel
 from models.ChatModel import ChatModel
@@ -8,6 +9,7 @@ from controllers import NLPController
 from langdetect import detect
 import logging
 import hmac
+import json
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -119,8 +121,12 @@ async def verify_webhook(request: Request):
     token = request.query_params.get("hub.verify_token")
     challenge = request.query_params.get("hub.challenge")
 
+    if not verify_token:
+        logger.error("WHATSAPP_VERIFY_TOKEN is not configured.")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Verification failed")
+
     if mode and token:
-        if mode == "subscribe" and hmac.compare_digest(token, verify_token):
+        if mode == "subscribe" and hmac.compare_digest(token.encode("utf-8"), verify_token.encode("utf-8")):
             logger.info("WEBHOOK_VERIFIED")
             return PlainTextResponse(content=challenge, status_code=200)
         else:
@@ -134,8 +140,23 @@ async def receive_webhook(request: Request, background_tasks: BackgroundTasks):
     """
     Receive incoming messages from WhatsApp Cloud API.
     """
+    # Verify the request really comes from Meta before trusting any of it.
+    # The signature is computed over the exact raw bytes, so read them first.
+    raw_body = await request.body()
+    setting = get_setting()
+    if not setting.WHATSAPP_APP_SECRET:
+        logger.error("WHATSAPP_APP_SECRET is not configured; rejecting webhook.")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid signature")
+    if not is_valid_meta_signature(
+        raw_body,
+        request.headers.get("X-Hub-Signature-256", ""),
+        setting.WHATSAPP_APP_SECRET,
+    ):
+        logger.warning("Rejected WhatsApp webhook with invalid signature.")
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Invalid signature")
+
     try:
-        body = await request.json()
+        body = json.loads(raw_body)
     except Exception:
         return JSONResponse(content={"status": "error"}, status_code=400)
 
@@ -152,7 +173,8 @@ async def receive_webhook(request: Request, background_tasks: BackgroundTasks):
                             phone_number = message.get("from")
                             message_text = message.get("text", {}).get("body", "")
                             
-                            logger.info(f"Received WhatsApp message from {phone_number}: {message_text}")
+                            # Don't write users' phone numbers or message text to the logs.
+                            logger.info(f"Received WhatsApp message from ...{str(phone_number)[-4:]} ({len(message_text)} chars)")
                             
                             # Add the heavy lifting to a background task
                             background_tasks.add_task(

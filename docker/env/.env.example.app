@@ -1,6 +1,13 @@
 APP_NAME='ibrahem-mini-RAG'
 APP_VERSION = '0.1'
 
+#================================= SECURITY =====================================
+# Clients must send this in the X-API-Key header. Generate one with:
+#   python -c "import secrets; print(secrets.token_urlsafe(32))"
+API_KEY=""
+# Interactive docs at /docs. Keep False on the server; True is fine locally.
+ENABLE_DOCS=False
+
 FILE_ALLOWED_TYPE=['text/plain','application/pdf']
 FILE_MAX_SIZE=10
 FILE_DEFAULT_CHUNK_SIZE= 512000
@@ -11,7 +18,7 @@ FILE_DEFAULT_CHUNK_SIZE= 512000
 
 #================================= POSTGRES DATABASE CONFIG ===================
 POSTGRES_USERNAME="postgres"
-POSTGRES_PASSWORD="minirag1234"
+POSTGRES_PASSWORD="change-me"
 POSTGRES_HOST="localhost"
 POSTGRES_PORT="5432"
 POSTGRES_MAIN_DATABASE="minirag"
@@ -48,8 +55,10 @@ VECTOR_DB_METHOD = "cosine"
 PRIMARY_LANG = "en"
 DEFAULT_LANG = "en"
 
- #================================= WhatsApp Cloud API ===========================
+#================================= WhatsApp Cloud API ===========================
 WHATSAPP_VERIFY_TOKEN=""
-WHATSAPP_API_TOKEN=
+WHATSAPP_API_TOKEN=""
 WHATSAPP_PHONE_NUMBER_ID=""
 WHATSAPP_DEFAULT_PROJECT_ID=""
+# Meta App Secret (App settings > Basic). Webhooks are rejected without it.
+WHATSAPP_APP_SECRET=""

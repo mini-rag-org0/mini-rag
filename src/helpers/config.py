@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from typing import List
+from typing import List, Optional
 from functools import lru_cache
 
 class Setting(BaseSettings):
@@ -7,7 +7,10 @@ class Setting(BaseSettings):
     APP_NAME : str
     APP_VERSION : str
 
-    
+    # Security
+    API_KEY : Optional[str] = None        # required in the X-API-Key header for data/nlp routes
+    ENABLE_DOCS : bool = False  # expose /docs, /redoc, /openapi.json (set True only locally)
+
     FILE_ALLOWED_TYPE: list
     FILE_MAX_SIZE: int
     FILE_DEFAULT_CHUNK_SIZE : int
@@ -25,35 +28,36 @@ class Setting(BaseSettings):
     EMBEDDING_BACKEND : str  
 
 
-    OPENAI_API_KEY : str = None
-    OPENAI_API_URL : str = None
-    COHERE_API_KEY : str = None
+    OPENAI_API_KEY : Optional[str] = None
+    OPENAI_API_URL : Optional[str] = None
+    COHERE_API_KEY : Optional[str] = None
 
-    GENERATION_MODEL_ID_LITERAL: List[str] = None
-    GENERATION_MODEL_ID : str = None
-    EMBEDDING_MODEL_ID : str = None
-    EMBEDDING_SIZE : int = None
-    INPUT_DEFAULT_MAX_CHARACTERS : int = None
-    GENERATION_DEFAULT_MAX_TOKENS : int = None
-    GENERATION_DEFAULT_TEMPERATURE: float = None
+    GENERATION_MODEL_ID_LITERAL: Optional[List[str]] = None
+    GENERATION_MODEL_ID : Optional[str] = None
+    EMBEDDING_MODEL_ID : Optional[str] = None
+    EMBEDDING_SIZE : Optional[int] = None
+    INPUT_DEFAULT_MAX_CHARACTERS : Optional[int] = None
+    GENERATION_DEFAULT_MAX_TOKENS : Optional[int] = None
+    GENERATION_DEFAULT_TEMPERATURE: Optional[float] = None
 
-    VECTOR_DB_BACKEND_LITERAL: List[str] = None
+    VECTOR_DB_BACKEND_LITERAL: Optional[List[str]] = None
     VECTOR_DB_BACKEND :str 
     VECTOR_DB_PATH :str
-    VECTOR_DB_DISTANCE_METHOD :str = None
+    VECTOR_DB_DISTANCE_METHOD : Optional[str] = None
     VECTOR_DB_PGVEC_INDEX_THRESHOLD : int = 100
 
     DEFAULT_LANG : str = "en"
     PRIMARY_LANG : str = "en"
 
-    ARABIC_DIALECT : str = None  # e.g. "كويتية", "أردنية", "مصرية"
+    ARABIC_DIALECT : Optional[str] = None  # e.g. "كويتية", "أردنية", "مصرية"
 
 
     # WhatsApp Cloud API Settings
-    WHATSAPP_VERIFY_TOKEN: str = None
-    WHATSAPP_API_TOKEN: str = None
-    WHATSAPP_PHONE_NUMBER_ID: str = None
-    WHATSAPP_DEFAULT_PROJECT_ID: str = None
+    WHATSAPP_VERIFY_TOKEN: Optional[str] = None
+    WHATSAPP_API_TOKEN: Optional[str] = None
+    WHATSAPP_PHONE_NUMBER_ID: Optional[str] = None
+    WHATSAPP_DEFAULT_PROJECT_ID: Optional[str] = None
+    WHATSAPP_APP_SECRET: Optional[str] = None  # Meta App Secret, used to verify webhook signatures
 
     model_config = SettingsConfigDict(env_file=".env")
 

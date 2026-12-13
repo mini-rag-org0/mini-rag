@@ -6,7 +6,8 @@ services:
       dockerfile: docker/minirag/Dockerfile
     container_name: fastapi
     ports:
-      - "8000:8000"
+      # Only reachable from the server itself; the public goes through Nginx.
+      - "127.0.0.1:8000:8000"
     volumes:
       - fastapi_data:/app/assets
     networks:
