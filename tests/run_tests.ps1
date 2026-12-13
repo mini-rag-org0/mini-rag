@@ -31,12 +31,13 @@ try {
             Start-Sleep -Seconds 2
         }
         Invoke-TestFile "4) pgvector search on a real Postgres" "test_pgvector.py"
+        Invoke-TestFile "5) File management (list files, delete one file)" "test_file_management.py"
         docker stop minirag-test-pg | Out-Null
         Write-Host "Temporary container removed." -ForegroundColor DarkGray
     }
     else {
         Write-Host ""
-        Write-Host "SKIPPED 4) pgvector test: Docker Desktop is not running." -ForegroundColor Yellow
+        Write-Host "SKIPPED 4) and 5) database tests: Docker Desktop is not running." -ForegroundColor Yellow
     }
 }
 finally {

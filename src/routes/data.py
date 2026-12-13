@@ -242,6 +242,37 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
     )
      
 
+@data_router.get("/files/{project_id}")
+async def list_files(request: Request, project_id: int):
+    """List the files uploaded to a project, with how many chunks each one has.
+
+    chunks == 0 means the file was uploaded but not processed yet.
+    """
+    asset_model = await AssetModel.create_instance(db_client=request.app.db_client)
+    rows = await asset_model.get_project_assets_with_chunk_counts(asset_project_id=project_id)
+
+    process_controller = ProcessController(project_id=project_id)
+    files = [
+        {
+            "asset_id": asset.asset_id,
+            "file_name": process_controller.get_display_file_name(asset.asset_name),
+            "stored_name": asset.asset_name,
+            "size_kb": round(asset.asset_size / 1024, 1),
+            "chunks": chunks,
+        }
+        for asset, chunks in rows
+    ]
+
+    return JSONResponse(
+        content={
+            "project_id": project_id,
+            "files_count": len(files),
+            "total_chunks": sum(f["chunks"] for f in files),
+            "files": files,
+        }
+    )
+
+
 @data_router.delete("/delete/{project_id}")
 async def delete_data(request: Request, project_id: int, asset_id: int = None):
     """

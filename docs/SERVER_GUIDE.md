@@ -1,0 +1,149 @@
+# Mini-RAG server guide
+
+Everything you need to run the live server day to day.
+
+| What | Where |
+|---|---|
+| Public address | `https://ibrahem-basem.duckdns.org` |
+| Server | AWS Lightsail, `3.111.167.189`, SSH alias `Mini-RAG-Server` (user `github_user`) |
+| Code on the server | `~/workspace/mini-rag` |
+| Secrets on the server | `~/workspace/mini-rag/docker/env/.env.app` (app) and `.env.postgres` (database) |
+| WhatsApp bot answers from | project **2** (`WHATSAPP_DEFAULT_PROJECT_ID`) |
+| WhatsApp test number | `+1 555-660-9858`, phone number ID `1635833789612356` |
+
+There are three ways to work with the server:
+
+1. **The helper script** `tools/minirag.ps1` on your laptop: upload, list, delete, re-index, ask. Use this 95% of the time.
+2. **DBeaver** to look inside the database (read only, please).
+3. **SSH** for logs, restarts and editing secrets.
+
+---
+
+## 1. The helper script (files and questions)
+
+Run these from the `mini-rag` folder in PowerShell.
+
+### One-time setup
+```powershell
+.\tools\minirag.ps1 setup-key
+```
+Reads `API_KEY` from the server over SSH and saves it in your Windows user settings (`MINIRAG_API_KEY`). It never prints the key. Run it again if you ever change `API_KEY` on the server.
+
+### Everyday commands
+
+| Task | Command |
+|---|---|
+| See the files and chunk counts | `.\tools\minirag.ps1 list` |
+| Add files (PDF/TXT, max 10 MB each) | `.\tools\minirag.ps1 upload "C:\docs\a.pdf" "C:\docs\b.pdf"` |
+| Delete one file | `.\tools\minirag.ps1 delete 12` (12 = `asset_id` from `list`; asks you to type `yes`) |
+| Re-chunk and re-index everything | `.\tools\minirag.ps1 rebuild` |
+| Ask a question (like WhatsApp) | `.\tools\minirag.ps1 ask "What happened in Zambia?"` |
+| Count indexed vectors | `.\tools\minirag.ps1 info` |
+| Work on another project | add `-Project 3` to any command |
+
+### What happens behind each command
+- **upload** sends each file to `POST /api/v1/data/upload/{project}`, then runs **rebuild** so the new file is searchable right away.
+- **rebuild** has two steps:
+  1. `POST /api/v1/data/process/{project}` with `do_reset=1`: deletes the old chunks and splits every file again (default 1000 characters per chunk, 150 overlap). Each chunk records its file name and page numbers.
+  2. `POST /api/v1/nlp/index/push/{project}` with `do_reset=1`: makes an OpenAI embedding for every chunk and stores it in the vector index.
+
+  Rebuilding everything (instead of only the new file) avoids duplicate chunks. With `text-embedding-3-small` it costs a fraction of a cent for a few hundred chunks.
+- **delete** calls `DELETE /api/v1/data/delete/{project}?asset_id=N`. It removes the file from disk, its chunks, and their vectors. No rebuild needed.
+- **list** calls `GET /api/v1/data/files/{project}`. A file with `chunks = 0` was uploaded but not processed yet: run `rebuild`.
+
+Every call sends the `X-API-Key` header. Without it the server answers `401`.
+
+### Using Postman instead
+The same endpoints work from Postman: add a header `X-API-Key` with the key. For upload use **Body → form-data**, key `file`, type *File*.
+
+---
+
+## 2. Looking inside the database with DBeaver
+
+The database is not reachable from the internet. DBeaver gets in through SSH, using the same key you use for `ssh Mini-RAG-Server`.
+
+**New connection → PostgreSQL:**
+
+*Main* tab
+- Host: `localhost`  (means "the server", because of the tunnel below)
+- Port: `5432`
+- Database: `minirag`
+- Username: `postgres`
+- Password: the `POSTGRES_PASSWORD` in the server's `.env.postgres`. To see it:
+  ```powershell
+  ssh Mini-RAG-Server "grep POSTGRES_PASSWORD ~/workspace/mini-rag/docker/env/.env.postgres"
+  ```
+
+*SSH* tab: tick **Use SSH Tunnel**
+- Host/IP: `3.111.167.189`, Port: `22`
+- User name: `github_user`
+- Authentication: **Public Key**
+- Private key: `D:\dev\mini-rag-aws\github_user_key`
+
+Name the connection something like **minirag SERVER**, so you don't confuse it with your local copy (also `localhost:5432`, without a tunnel).
+
+**Tables worth knowing:**
+| Table | What it holds |
+|---|---|
+| `projects` | one row per project |
+| `assets` | uploaded files (`asset_name` = random 12-char prefix + original name) |
+| `chunks` | text pieces; `chunk_metadata` has `file_name`, `page_start`, `page_end` |
+| `collection_1536_2` | vectors for project 2 (1536 = embedding size) |
+| `chat_messages` | conversation history (WhatsApp and Streamlit) |
+
+**Use DBeaver to look, not to change.** Adding or deleting rows by hand skips the file on disk and the vectors. Use the helper script for changes.
+
+---
+
+## 3. SSH: logs, restarts, secrets
+
+```powershell
+ssh Mini-RAG-Server
+```
+
+| Task | Command (on the server) |
+|---|---|
+| Last 100 lines of the app log | `sudo docker logs fastapi --tail 100` |
+| Follow the log live (Ctrl+C to stop) | `sudo docker logs -f fastapi` |
+| Which containers are running | `sudo docker ps` |
+| Restart everything | `sudo systemctl restart minirag.service` |
+| Edit secrets | `nano ~/workspace/mini-rag/docker/env/.env.app`, then restart |
+| Disk space | `df -h /` |
+| Leave the server | `exit` |
+
+`sudo` asks for the server password. `nano`: Ctrl+O then Enter saves, Ctrl+X quits.
+
+---
+
+## 4. Deploying code changes
+
+Pushing to the `main` branch on GitHub deploys automatically (`.github/workflows/deploy-main.yml`): the server runs `git pull` and `sudo systemctl restart minirag.service`, which rebuilds the containers. It takes 2–5 minutes.
+
+After a deploy, check from your laptop:
+```powershell
+& "$env:USERPROFILE\miniconda3\envs\mini-rag-app\python.exe" .\tests\check_live.py
+```
+All lines should say PASS.
+
+---
+
+## 5. WhatsApp test number: things to know
+
+- Only phone numbers in the **recipient list** (Meta → app *mini-rag-what* → WhatsApp → *Step 1. Try it out* → To → *Manage phone number list*) can talk to the bot. Max 5 numbers.
+- A `+1 555…` test number can't be found by searching in WhatsApp. The bot has to message you first. Then just reply in that chat.
+- Meta deletes test numbers that stay unused for a long time. If the bot goes silent and the logs show "Object with ID … does not exist", claim a new test number, put its phone number ID in `WHATSAPP_PHONE_NUMBER_ID`, then register it and subscribe the app (see the commit history / chat notes for the two `curl` commands).
+- Webhook URL in Meta: `https://ibrahem-basem.duckdns.org/api/v1/whatsapp/webhook`. Requests are rejected unless Meta signs them with the App Secret (`WHATSAPP_APP_SECRET`).
+
+---
+
+## 6. Troubleshooting
+
+| Symptom | Likely cause | Fix |
+|---|---|---|
+| Helper says `401` | key missing or changed | `.\tools\minirag.ps1 setup-key` |
+| Upload says `FILE_TYPE_NOT_SUPPORTED` | not a PDF or TXT | convert to PDF |
+| Upload says `FILE_SIZE_EXCEEDED` | over 10 MB | split the file, or raise `FILE_MAX_SIZE` in `.env.app` (and `client_max_body_size` in `docker/nginx/default.conf`) |
+| A file shows `chunks = 0` after rebuild | scanned PDF with no text layer | run OCR on it first |
+| Bot answers "I don't know" for something that is in a file | file not in project 2, or not indexed | `list`, then `rebuild` |
+| Browser warns about the certificate | renewal failed | `sudo certbot renew` on the server |
+| Nothing works | a container stopped | `sudo docker ps`, then `sudo systemctl restart minirag.service` |

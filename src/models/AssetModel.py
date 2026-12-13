@@ -1,8 +1,8 @@
 from .BaseDataModel import BaseDataModel
-from .db_schemes import Asset
+from .db_schemes import Asset, DataChunk
 from .enums.DataBaseEnum import DataBaseEnum
 from sqlalchemy.future import select
-from sqlalchemy import delete
+from sqlalchemy import delete, func
 
 class AssetModel(BaseDataModel):
 
@@ -71,3 +71,16 @@ class AssetModel(BaseDataModel):
                 result = await session.execute(stmt)
             await session.commit()
         return result.rowcount
+
+    async def get_project_assets_with_chunk_counts(self, asset_project_id: int):
+        """Return [(asset, chunk_count), ...] for a project, oldest first."""
+        async with self.db_client() as session:
+            stmt = (
+                select(Asset, func.count(DataChunk.chunk_id))
+                .outerjoin(DataChunk, DataChunk.chunk_asset_id == Asset.asset_id)
+                .where(Asset.asset_project_id == asset_project_id)
+                .group_by(Asset.asset_id)
+                .order_by(Asset.asset_id)
+            )
+            result = await session.execute(stmt)
+            return [(row[0], row[1]) for row in result.all()]
