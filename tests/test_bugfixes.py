@@ -109,5 +109,15 @@ tp = TemplateParser("ar", "en")
 footer = tp.get("rag", "footer_template", {"query": "QQ"})
 check("Arabic footer puts the query on its own line", "\nQQ\n" in footer, True)
 
+# --- Arabic PDFs stored as presentation forms (shaped glyphs) ---
+from controllers.ProcessController import normalize_text  # noqa: E402
+shaped = "\ufed7\ufe8e\ufee7\ufeee\ufee5 \ufe8d\ufee0\ufecc\ufee4\ufede"  # "قانون العمل" as glyphs
+check("presentation forms -> normal Arabic letters", normalize_text(shaped), "قانون العمل")
+check("soft hyphen / RLM removed", normalize_text("قانون\u00ad العمل\u200f"), "قانون العمل")
+check("normal Arabic unchanged", normalize_text("المادة 23"), "المادة 23")
+ch = pc.process_file_content(file_content=[type("D", (), {"page_content": shaped, "metadata": {"page": 0}})()],
+                             file_id="abcdefghijkl_law.pdf", chunk_size=100, overlap_size=0)
+check("chunks are stored normalized", ch[0].page_content, "قانون العمل")
+
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

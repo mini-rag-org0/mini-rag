@@ -1,12 +1,28 @@
 from.BaseController import BaseController
 from .ProjectController import ProjectController
 import os
+import re
 import asyncio
+import unicodedata
 from langchain_community.document_loaders import TextLoader
 from langchain_community.document_loaders import PyMuPDFLoader
 from models import ProcessingEnum
 from typing import List
 from dataclasses import dataclass
+
+
+# Invisible characters some PDFs insert between letters (soft hyphen, LRM/RLM, ZWSP, BOM).
+_INVISIBLE_CHARS = re.compile("[\u00ad\u200b\u200e\u200f\ufeff]")
+
+
+def normalize_text(text: str) -> str:
+    """Make PDF text searchable.
+
+    Many Arabic PDFs store letters as "presentation forms" (the shaped glyphs,
+    U+FB50-U+FEFF) instead of normal letters. They look the same on screen but
+    never match a typed question, so NFKC folds them back to normal letters.
+    """
+    return _INVISIBLE_CHARS.sub("", unicodedata.normalize("NFKC", text))
 
 
 @dataclass
@@ -108,7 +124,7 @@ class ProcessController(BaseController):
             page_meta = metadatas[idx] if metadatas and idx < len(metadatas) else {}
             page_no = page_meta.get("page")
             page_no = page_no + 1 if isinstance(page_no, int) else None  # 1-based for humans
-            for raw in page_text.split(splitter_tag):
+            for raw in normalize_text(page_text).split(splitter_tag):
                 line = raw.strip()
                 if len(line) > 1:
                     lines.append((line, page_no))
