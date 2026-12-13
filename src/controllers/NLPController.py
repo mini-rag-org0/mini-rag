@@ -112,12 +112,40 @@ class NLPController(BaseController):
         return results
     
 
+    @staticmethod
+    def build_sources(documents) -> list:
+        """Where each retrieved chunk came from, in rank order.
+
+        Always returned by the API; each interface decides whether to show it.
+        """
+        sources = []
+        for rank, doc in enumerate(documents, start=1):
+            meta = doc.metadata or {}
+            sources.append({
+                "rank": rank,
+                "file_name": meta.get("file_name"),
+                "page_start": meta.get("page_start"),
+                "page_end": meta.get("page_end"),
+                "score": round(float(doc.score), 4),
+            })
+        return sources
+
+    @staticmethod
+    def format_source_label(source: dict) -> str:
+        """e.g. "policy.pdf (p. 3-4)" or "notes.txt"."""
+        name = source.get("file_name") or "unknown file"
+        start, end = source.get("page_start"), source.get("page_end")
+        if start is None:
+            return name
+        return f"{name} (p. {start})" if start == end else f"{name} (p. {start}-{end})"
+
     async def answer_rag_question(self, project:Project, query: str, limit: int = 10, chat_history: list = None, language_instruction: str = None):
 
         if chat_history is None:
             chat_history = []
 
         answer , full_prompt , ret_chat_history = None, None, None
+        sources = []
 
         # --- تحسين البحث عبر إعادة صياغة السؤال (Query Rewriting) ---
         search_query = query
@@ -150,7 +178,9 @@ class NLPController(BaseController):
             )
         
         if not retrieved_documents or len(retrieved_documents)==0:
-            return answer , full_prompt , chat_history 
+            return answer , full_prompt , chat_history, sources
+
+        sources = self.build_sources(retrieved_documents)
         
         #step2: construct LLM prompt
 
@@ -205,4 +235,4 @@ class NLPController(BaseController):
             chat_history = base_chat_history
         )
 
-        return answer , full_prompt , base_chat_history
+        return answer , full_prompt , base_chat_history, sources

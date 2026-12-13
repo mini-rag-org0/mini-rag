@@ -35,3 +35,5 @@ class DataChunk(SQLAlchemyBase):
 class RetrieveDocument(BaseModel):
      text: str
      score : float
+     # Where the chunk came from: file_name, file_id, page_start, page_end
+     metadata: dict = {}

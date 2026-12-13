@@ -37,6 +37,18 @@ class PGVectorProvider(VectorDBInterface):
             raise ValueError(f"Invalid SQL identifier: {name}")
         return name
 
+    def _parse_metadata(self, value) -> dict:
+        """jsonb comes back from asyncpg as a JSON string; turn it into a dict."""
+        if value is None:
+            return {}
+        if isinstance(value, dict):
+            return value
+        try:
+            parsed = json.loads(value)
+            return parsed if isinstance(parsed, dict) else {}
+        except (TypeError, ValueError):
+            return {}
+
     async def connect(self):
         async with self.db_client() as session:
             try:
@@ -317,7 +329,8 @@ class PGVectorProvider(VectorDBInterface):
                             distance_expr = f"({col} <=> CAST(:vector AS vector))"
                             score_expr = f"1 - {distance_expr}"
 
-                        search_sql = sql_text(f'SELECT {PgVectorTableSchemeEnums.TEXT.value} as text, {score_expr} as score'
+                        search_sql = sql_text(f'SELECT {PgVectorTableSchemeEnums.TEXT.value} as text, {score_expr} as score, '
+                                          f'{PgVectorTableSchemeEnums.METADATA.value} as metadata'
                                           f' FROM {collection_name}'
                                           f' ORDER BY {distance_expr} ASC '
                                           'LIMIT :limit'
@@ -330,7 +343,8 @@ class PGVectorProvider(VectorDBInterface):
                         return[
                             RetrieveDocument(
                                 text= record.text,
-                                score = record.score
+                                score = record.score,
+                                metadata = self._parse_metadata(record.metadata),
                             )
                             
                             for record in records

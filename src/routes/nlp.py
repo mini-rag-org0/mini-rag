@@ -229,7 +229,7 @@ async def answer_rag(request: Request , project_id: int, search_request : Search
         # الذاكرة من الطلب (الوضع القديم: Streamlit بدون session_id - backward compatible)
         chat_history = [msg.dict() for msg in search_request.chat_history] if search_request.chat_history else []
 
-    answer , full_prompt , ret_chat_history =await nlp_controller.answer_rag_question(
+    answer , full_prompt , ret_chat_history, sources =await nlp_controller.answer_rag_question(
         project= project,
         query= search_request.text,
         limit= search_request.limit,
@@ -268,6 +268,8 @@ async def answer_rag(request: Request , project_id: int, search_request : Search
             "answer": answer,
             "full_prompt": full_prompt,
             "chat_history": ret_chat_history,
-            "session_id": session_id
+            "session_id": session_id,
+            # Always returned; the client decides whether to display it.
+            "sources": sources,
         }
     )

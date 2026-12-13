@@ -67,7 +67,9 @@ class ChunkModel(BaseDataModel):
         
         async with self.db_client() as session:
             async with session.begin():
-                stmt = select(DataChunk).where(DataChunk.chunk_project_id==project_id).offset((page_no - 1)*page_size).limit(page_size)
+                # ORDER BY makes paging stable; without it Postgres may return rows in a
+                # different order per query, so pages could skip or repeat chunks.
+                stmt = select(DataChunk).where(DataChunk.chunk_project_id==project_id).order_by(DataChunk.chunk_id).offset((page_no - 1)*page_size).limit(page_size)
                 result = await session.execute(stmt)
                 records = result.scalars().all()
             return records

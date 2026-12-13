@@ -61,6 +61,7 @@ class Setting(BaseSettings):
     WHATSAPP_PHONE_NUMBER_ID: Optional[str] = None
     WHATSAPP_DEFAULT_PROJECT_ID: Optional[str] = None
     WHATSAPP_APP_SECRET: Optional[str] = None  # Meta App Secret, used to verify webhook signatures
+    WHATSAPP_SHOW_SOURCES: bool = False  # append file/page sources to WhatsApp replies
 
     model_config = SettingsConfigDict(env_file=".env")
 

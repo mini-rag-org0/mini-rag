@@ -57,15 +57,19 @@ class ProcessController(BaseController):
         
         return None
     
-    def process_file_content(self, file_content: list, file_id: str, 
+    def get_display_file_name(self, file_id: str) -> str:
+        """Stored files are named "<12 random chars>_<clean name>"; return the clean name."""
+        if len(file_id) > 13 and file_id[12] == "_":
+            return file_id[13:]
+        return file_id
+
+    def process_file_content(self, file_content: list, file_id: str,
                              chunk_size: int=100, overlap_size: int=20):
-        
 
         file_content_texts = [
             rec.page_content
             for rec in file_content
         ]
-        
 
         file_content_metadata= [
             rec.metadata
@@ -78,17 +82,47 @@ class ProcessController(BaseController):
             chunk_size=chunk_size,
             overlap_size=overlap_size,
         )
+
+        # Every chunk records where it came from, so answers can be traced
+        # back to a file and page (for debugging, evaluation and citations).
+        file_name = self.get_display_file_name(file_id)
+        for chunk in chunks:
+            chunk.metadata["file_name"] = file_name
+            chunk.metadata["file_id"] = file_id
+
         return chunks
-    
+
     def process_simpler_splitter(self, texts: List[str], metadatas: List[dict],
                                  chunk_size: int, overlap_size: int = 0,
                                  splitter_tag: str = "\n"):
+        """Pack whole lines into chunks of about chunk_size characters.
 
-        full_text = " ".join(texts)
-        combined_metadata = metadatas[0] if metadatas else {}
+        texts/metadatas are one entry per loaded page (PyMuPDF gives one per PDF
+        page with a 0-based "page" key; TextLoader gives one for the whole file).
+        Each line remembers its page, so a chunk knows which page(s) it spans.
+        """
 
-        # split by splitter_tag
-        lines = [ doc.strip() for doc in full_text.split(splitter_tag) if len(doc.strip()) > 1 ]
+        # (line, page_number or None) for every non-empty line, in order
+        lines = []
+        for idx, page_text in enumerate(texts):
+            page_meta = metadatas[idx] if metadatas and idx < len(metadatas) else {}
+            page_no = page_meta.get("page")
+            page_no = page_no + 1 if isinstance(page_no, int) else None  # 1-based for humans
+            for raw in page_text.split(splitter_tag):
+                line = raw.strip()
+                if len(line) > 1:
+                    lines.append((line, page_no))
+
+        def make_chunk(chunk_lines):
+            pages = [pg for _, pg in chunk_lines if pg is not None]
+            metadata = {}
+            if pages:
+                metadata["page_start"] = min(pages)
+                metadata["page_end"] = max(pages)
+            return Document(
+                page_content=splitter_tag.join(ln for ln, _ in chunk_lines).strip(),
+                metadata=metadata,
+            )
 
         chunks = []
         current_chunk_lines = []
@@ -97,24 +131,21 @@ class ProcessController(BaseController):
         # carried over from the previous chunk.
         has_new_content = False
 
-        for line in lines:
-            current_chunk_lines.append(line)
-            current_len += len(line) + len(splitter_tag)
+        for item in lines:
+            current_chunk_lines.append(item)
+            current_len += len(item[0]) + len(splitter_tag)
             has_new_content = True
             if current_len >= chunk_size:
-                chunks.append(Document(
-                    page_content=splitter_tag.join(current_chunk_lines).strip(),
-                    metadata=combined_metadata.copy()
-                ))
+                chunks.append(make_chunk(current_chunk_lines))
 
                 # Implement overlap: keep trailing lines up to overlap_size characters
                 overlap_lines = []
                 overlap_len = 0
-                for prev_line in reversed(current_chunk_lines):
-                    if overlap_len + len(prev_line) > overlap_size:
+                for prev in reversed(current_chunk_lines):
+                    if overlap_len + len(prev[0]) > overlap_size:
                         break
-                    overlap_lines.insert(0, prev_line)
-                    overlap_len += len(prev_line)
+                    overlap_lines.insert(0, prev)
+                    overlap_len += len(prev[0])
                 current_chunk_lines = overlap_lines
                 current_len = overlap_len
                 has_new_content = False
@@ -122,9 +153,6 @@ class ProcessController(BaseController):
         # Without the has_new_content check, the overlap left over after the last
         # full chunk was emitted again as an extra, duplicate chunk.
         if len(current_chunk_lines) > 0 and has_new_content:
-            chunks.append(Document(
-                page_content=splitter_tag.join(current_chunk_lines).strip(),
-                metadata=combined_metadata.copy()
-            ))
+            chunks.append(make_chunk(current_chunk_lines))
 
         return chunks

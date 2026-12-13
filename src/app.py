@@ -67,6 +67,26 @@ def detect_language(text: str) -> dict:
     except Exception:
         return {"code": "en", **LANG_MAP["en"]}
 
+# ==============  Sources ==============
+def source_label(src: dict) -> str:
+    name = src.get("file_name") or "ملف غير معروف"
+    start, end = src.get("page_start"), src.get("page_end")
+    if start is None:
+        return name
+    return f"{name} (ص {start})" if start == end else f"{name} (ص {start}-{end})"
+
+
+def render_sources(sources, full_prompt=None):
+    """Show which file/page each retrieved chunk came from (developer view)."""
+    if not sources and not full_prompt:
+        return
+    with st.expander("📄 المصادر المستخدمة"):
+        for src in sources or []:
+            st.markdown(f"**{src.get('rank')}.** {source_label(src)} — score `{src.get('score')}`")
+        if full_prompt:
+            st.caption("النص الكامل المرسل للموديل:")
+            st.code(full_prompt, language=None)
+
 # ==============  Chat State ==============
 if "messages" not in st.session_state:
     st.session_state.messages = []
@@ -76,9 +96,8 @@ for message in st.session_state.messages:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
         # عرض المصادر للرسائل السابقة إذا الخيار مفعّل
-        if show_sources and message["role"] == "assistant" and message.get("sources"):
-            with st.expander("📄 المصادر المستخدمة"):
-                st.code(message["sources"], language=None)
+        if show_sources and message["role"] == "assistant":
+            render_sources(message.get("sources"), message.get("full_prompt"))
 
 # ==============  Chat Input ==============
 if prompt := st.chat_input("بماذا يمكنني مساعدتك اليوم؟"):
@@ -113,19 +132,20 @@ if prompt := st.chat_input("بماذا يمكنني مساعدتك اليوم؟"
                     data = response.json()
                     answer = data.get("answer", "لم أتمكن من إيجاد إجابة.")
                     full_prompt = data.get("full_prompt", "")
+                    sources = data.get("sources", [])
 
                     st.markdown(answer)
 
                     # عرض المصادر إذا الخيار مفعّل
-                    if show_sources and full_prompt:
-                        with st.expander("📄 المصادر المستخدمة"):
-                            st.code(full_prompt, language=None)
+                    if show_sources:
+                        render_sources(sources, full_prompt)
 
                     # حفظ في سجل المحادثة المحلي (للعرض فقط)
                     st.session_state.messages.append({
                         "role": "assistant",
                         "content": answer,
-                        "sources": full_prompt if full_prompt else None
+                        "sources": sources,
+                        "full_prompt": full_prompt or None,
                     })
                 elif response.status_code in (401, 503):
                     st.error("🔒 السيرفر رفض الطلب: تأكد من ضبط MINIRAG_API_KEY بنفس قيمة API_KEY على السيرفر.")

@@ -18,6 +18,7 @@ Push-Location $srcDir
 try {
     Invoke-TestFile "1) Security (API key, docs, WhatsApp signature)" "test_security.py"
     Invoke-TestFile "2) Bug fixes (config, splitter, Cohere roles, templates)" "test_bugfixes.py"
+    Invoke-TestFile "3) Sources (file + page on every chunk and answer)" "test_sources.py"
 
     docker info *> $null
     if ($LASTEXITCODE -eq 0) {
@@ -29,13 +30,13 @@ try {
             if ($LASTEXITCODE -eq 0) { break }
             Start-Sleep -Seconds 2
         }
-        Invoke-TestFile "3) pgvector search on a real Postgres" "test_pgvector.py"
+        Invoke-TestFile "4) pgvector search on a real Postgres" "test_pgvector.py"
         docker stop minirag-test-pg | Out-Null
         Write-Host "Temporary container removed." -ForegroundColor DarkGray
     }
     else {
         Write-Host ""
-        Write-Host "SKIPPED 3) pgvector test: Docker Desktop is not running." -ForegroundColor Yellow
+        Write-Host "SKIPPED 4) pgvector test: Docker Desktop is not running." -ForegroundColor Yellow
     }
 }
 finally {

@@ -45,6 +45,7 @@ async def main():
         if method == "dot":  # normalise so dot == cosine and ranking is comparable
             vecs = [[x / sum(y * y for y in v) ** 0.5 for x in v] for v in vecs]
         await p.insert_many("collection_8_1", texts=[f"doc{i}" for i in range(N)], vectors=vecs,
+                            metadata=[{"file_name": f"f{i}.pdf", "page_start": i % 7 + 1} for i in range(N)],
                             record_ids=list(range(1, N + 1)))
 
         check(f"[{method}] HNSW index created after {N} rows", await p.is_index_existed("collection_8_1"))
@@ -53,6 +54,9 @@ async def main():
         check(f"[{method}] exact vector is top hit", hits and hits[0].text == "doc42",
               f"(top={hits[0].text if hits else None}, score={hits[0].score:.4f})" if hits else "")
         check(f"[{method}] top score ~1.0", hits and abs(hits[0].score - 1.0) < 1e-4)
+        check(f"[{method}] metadata comes back with the hit",
+              hits and hits[0].metadata == {"file_name": "f42.pdf", "page_start": 42 % 7 + 1},
+              f"(metadata={hits[0].metadata if hits else None})")
         check(f"[{method}] scores sorted high->low", all(hits[i].score >= hits[i + 1].score for i in range(len(hits) - 1)))
 
         # Ask the planner how it runs the exact search SQL; force index use to be

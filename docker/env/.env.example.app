@@ -62,3 +62,5 @@ WHATSAPP_PHONE_NUMBER_ID=""
 WHATSAPP_DEFAULT_PROJECT_ID=""
 # Meta App Secret (App settings > Basic). Webhooks are rejected without it.
 WHATSAPP_APP_SECRET=""
+# Append file/page sources to WhatsApp replies (developers usually want this off for users)
+WHATSAPP_SHOW_SOURCES=False

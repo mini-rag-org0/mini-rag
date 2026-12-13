@@ -75,7 +75,7 @@ async def process_whatsapp_message(app, phone_number: str, message_text: str):
 
     try:
         # Generate Answer
-        answer, full_prompt, ret_chat_history = await nlp_controller.answer_rag_question(
+        answer, full_prompt, ret_chat_history, sources = await nlp_controller.answer_rag_question(
             project=project,
             query=message_text,
             limit=5,
@@ -85,6 +85,13 @@ async def process_whatsapp_message(app, phone_number: str, message_text: str):
         
         if not answer:
             answer = "عذراً، لم أتمكن من العثور على إجابة في المستندات المتاحة."
+
+        # Sources are hidden from WhatsApp users unless explicitly enabled.
+        # Only the reply text gets them; chat history stores the plain answer.
+        reply_text = answer
+        if setting.WHATSAPP_SHOW_SOURCES and sources:
+            labels = list(dict.fromkeys(NLPController.format_source_label(s) for s in sources))
+            reply_text = answer + "\n\n📄 " + " | ".join(labels)
 
         # Save to DB
         await chat_model.add_message(
@@ -101,7 +108,7 @@ async def process_whatsapp_message(app, phone_number: str, message_text: str):
         )
 
         # Send Reply via WhatsApp
-        await whatsapp_service.send_message(to_phone_number=phone_number, text=answer)
+        await whatsapp_service.send_message(to_phone_number=phone_number, text=reply_text)
 
     except Exception as e:
         logger.error(f"Error processing WhatsApp message: {str(e)}")
