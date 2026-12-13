@@ -1,3 +1,4 @@
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from typing import List, Optional
 from functools import lru_cache
@@ -24,7 +25,8 @@ class Setting(BaseSettings):
     POSTGRES_PORT : int
     POSTGRES_MAIN_DATABASE : str 
 
-    GENERATION_BACEND : str
+    # Old misspelled name GENERATION_BACEND is still accepted so existing .env files keep working.
+    GENERATION_BACKEND : str = Field(validation_alias=AliasChoices("GENERATION_BACKEND", "GENERATION_BACEND"))
     EMBEDDING_BACKEND : str  
 
 
@@ -43,7 +45,8 @@ class Setting(BaseSettings):
     VECTOR_DB_BACKEND_LITERAL: Optional[List[str]] = None
     VECTOR_DB_BACKEND :str 
     VECTOR_DB_PATH :str
-    VECTOR_DB_DISTANCE_METHOD : Optional[str] = None
+    # cosine or dot. Without a value the pgvector index SQL was invalid.
+    VECTOR_DB_DISTANCE_METHOD : str = Field(default="cosine", validation_alias=AliasChoices("VECTOR_DB_DISTANCE_METHOD", "VECTOR_DB_METHOD"))
     VECTOR_DB_PGVEC_INDEX_THRESHOLD : int = 100
 
     DEFAULT_LANG : str = "en"

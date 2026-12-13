@@ -24,7 +24,8 @@ class ProcessController(BaseController):
 
 
     def get_file_extenion(self, file_id: str):
-        return os.path.splitext(file_id)[-1]
+        # lower() so report.PDF is handled like report.pdf
+        return os.path.splitext(file_id)[-1].lower()
     
     def get_file_loader(self, file_id:str):
 
@@ -92,10 +93,14 @@ class ProcessController(BaseController):
         chunks = []
         current_chunk_lines = []
         current_len = 0
+        # True once the current chunk holds a line that is not just overlap
+        # carried over from the previous chunk.
+        has_new_content = False
 
         for line in lines:
             current_chunk_lines.append(line)
             current_len += len(line) + len(splitter_tag)
+            has_new_content = True
             if current_len >= chunk_size:
                 chunks.append(Document(
                     page_content=splitter_tag.join(current_chunk_lines).strip(),
@@ -112,8 +117,11 @@ class ProcessController(BaseController):
                     overlap_len += len(prev_line)
                 current_chunk_lines = overlap_lines
                 current_len = overlap_len
+                has_new_content = False
 
-        if len(current_chunk_lines) > 0:
+        # Without the has_new_content check, the overlap left over after the last
+        # full chunk was emitted again as an extra, duplicate chunk.
+        if len(current_chunk_lines) > 0 and has_new_content:
             chunks.append(Document(
                 page_content=splitter_tag.join(current_chunk_lines).strip(),
                 metadata=combined_metadata.copy()

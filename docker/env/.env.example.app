@@ -49,7 +49,7 @@ GENERATION_DEFAULT_TEMPERATURE = 0.1
 VECTOR_DB_BACKEND_LITERAL = ["QDRANT", "PGVECTOR"]
 VECTOR_DB_BACKEND = "PGVECTOR" # PGVECTOR, QDRANT
 VECTOR_DB_PATH = "qdrant_db"
-VECTOR_DB_METHOD = "cosine"
+VECTOR_DB_DISTANCE_METHOD = "cosine"  # cosine, dot
 
 #================================= Template Configs ===============================
 PRIMARY_LANG = "en"

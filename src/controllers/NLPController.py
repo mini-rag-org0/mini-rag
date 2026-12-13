@@ -3,6 +3,9 @@ from models.db_schemes import Project ,DataChunk
 from typing import List
 from stores.llm.LLMEnums import DocumentType
 import json
+import logging
+
+logger = logging.getLogger("uvicorn.error")
 
 class NLPController(BaseController):
 
@@ -49,6 +52,10 @@ class NLPController(BaseController):
             document_type = DocumentType.DOCUMENT.value
         )
 
+        if not vectors or len(vectors) != len(texts):
+            logger.error(f"Embedding failed for {len(texts)} chunks in {collection_name}")
+            return False
+
         # step3: create collection if not exists 
         _ = await self.vectordb_client.create_collection(
             collection_name = collection_name ,
@@ -61,16 +68,14 @@ class NLPController(BaseController):
 
         # step4: insert into vector db
 
-        _ = await self.vectordb_client.insert_many(
+        # Report the real result so the route can return an error instead of "success".
+        return await self.vectordb_client.insert_many(
             collection_name=collection_name,
             texts = texts,
             metadata = metadata,
             vectors = vectors,
             record_ids = chunks_ids
-            
         )
-
-        return True
     
     async def search_vector_db_collection(self, project:Project, text: str, limit: int = 10):
 
@@ -135,8 +140,7 @@ class NLPController(BaseController):
             
             if rewritten_query:
                 search_query = rewritten_query.strip()
-                print(f"\n[DEBUG] Original Query: {query}", flush=True)
-                print(f"[DEBUG] Rewritten Query: {search_query}\n", flush=True)
+                logger.debug(f"Query rewritten: {query!r} -> {search_query!r}")
 
          #step1: retrieve related document 
         retrieved_documents = await self.search_vector_db_collection(
@@ -179,14 +183,17 @@ class NLPController(BaseController):
             )
         ]
 
+        # Stored history uses "user"/"assistant"; each provider has its own role
+        # names (Cohere expects USER/CHATBOT), so translate before sending.
+        role_map = {
+            "user": self.generation_client.enums.USER.value,
+            "assistant": self.generation_client.enums.ASSISTANT.value,
+        }
         for msg in chat_history:
-            # We skip adding full_prompt and sources from previous messages,
-            # and just pass the text content of previous user queries and assistant answers
-            # This logic assumes Streamlit already passes {"role": "...", "content": "..."}
             base_chat_history.append(
                 self.generation_client.construct_prompt(
                     prompt=msg['content'],
-                    role=msg['role']
+                    role=role_map.get(msg['role'], self.generation_client.enums.USER.value)
                 )
             )
 

@@ -9,7 +9,7 @@ from sqlalchemy.sql import text as sql_text
 import json
 
 class PGVectorProvider(VectorDBInterface):
-    def __init__(self, db_client : str, default_vector_size: int = 786,
+    def __init__(self, db_client : str, default_vector_size: int = 384,
                     distance_method: str = None, index_threshold : int = 100    ):
         
         self.db_client = db_client
@@ -21,6 +21,9 @@ class PGVectorProvider(VectorDBInterface):
             distance_method =PgVectorDistnaceMethodEnum.COSINE.value
         elif distance_method == DistnaceMethodEnum.DOT.value:
             distance_method =PgVectorDistnaceMethodEnum.DOT.value
+        else:
+            # Unknown or missing value: fall back to cosine instead of building invalid SQL
+            distance_method = PgVectorDistnaceMethodEnum.COSINE.value
 
         self.pgvector_table_prefix = PgVectorTableSchemeEnums._PREFIX.value
         self.distance_method = distance_method
@@ -210,6 +213,7 @@ class PGVectorProvider(VectorDBInterface):
     async def insert_one(self,  collection_name:str, text:str, vector:list,
                    metadata: dict = None,
                    record_id :str = None):
+        self._validate_identifier(collection_name)
         is_collection_existed = await self.is_collection_existed(collection_name=collection_name)
         if not is_collection_existed:
             self.logger.error(f"Can not insert new record to non-existed collection: {collection_name}")
@@ -244,7 +248,8 @@ class PGVectorProvider(VectorDBInterface):
                    vectors:list,
                    metadata: dict = None,
                    record_ids :str = None, batch_size: int = 50):
-        
+
+        self._validate_identifier(collection_name)
         is_collection_existed = await self.is_collection_existed(collection_name=collection_name)
         if not is_collection_existed:
             self.logger.error(f"Can not insert new records to non-existed collection: {collection_name}")
@@ -299,9 +304,22 @@ class PGVectorProvider(VectorDBInterface):
         async with self.db_client() as session:
                 async with session.begin():
                     try:
-                        search_sql = sql_text(f'SELECT {PgVectorTableSchemeEnums.TEXT.value} as text, 1 - ({PgVectorTableSchemeEnums.VECTOR.value} <=> :vector) as score'
+                        # ORDER BY must be the raw distance expression ("vector <op> :q ASC")
+                        # for Postgres to use the HNSW index. Ordering by a computed alias
+                        # such as "score DESC" forces a full scan of every row.
+                        col = PgVectorTableSchemeEnums.VECTOR.value
+                        if self.distance_method == PgVectorDistnaceMethodEnum.DOT.value:
+                            # <#> returns the NEGATIVE inner product
+                            distance_expr = f"({col} <#> CAST(:vector AS vector))"
+                            score_expr = f"-{distance_expr}"
+                        else:
+                            # <=> returns cosine distance (1 - cosine similarity)
+                            distance_expr = f"({col} <=> CAST(:vector AS vector))"
+                            score_expr = f"1 - {distance_expr}"
+
+                        search_sql = sql_text(f'SELECT {PgVectorTableSchemeEnums.TEXT.value} as text, {score_expr} as score'
                                           f' FROM {collection_name}'
-                                          ' ORDER BY score DESC '
+                                          f' ORDER BY {distance_expr} ASC '
                                           'LIMIT :limit'
                                           )
                         

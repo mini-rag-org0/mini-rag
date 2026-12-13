@@ -48,7 +48,7 @@ class OpenAIProvider(LLMInterface):
 
 
     async def generate_text(self, prompt: str,chat_history:list = None, max_output_tokens: int = None,
-                      temperature: float = 0.1 ):
+                      temperature: float = None ):
         
         if chat_history is None:
             chat_history = []
@@ -61,7 +61,8 @@ class OpenAIProvider(LLMInterface):
              return None
         
         max_output_tokens = max_output_tokens if max_output_tokens else self.default_generation_max_output_tokens
-        temperature = temperature if temperature else self.default_generation_temprature
+        # 'is not None' so an explicit temperature of 0 is respected
+        temperature = temperature if temperature is not None else self.default_generation_temprature
 
         messages = chat_history.copy()
         messages.append(

@@ -2,6 +2,7 @@ from fastapi import FastAPI, Depends
 from routes import base, data, nlp, whatsapp
 from helpers.config import get_setting
 from helpers.security import require_api_key
+from services.whatsapp_service import close_shared_client
 from stores.llm.LLMProviderFactory import LLMProviderFactory
 from stores.vectordb.VectorDBProviderFactory import VectorDBProviderFactory
 from stores.llm.templates.template_parser import TemplateParser
@@ -41,7 +42,7 @@ async def startup_span():
     vectordb_provider_factory = VectorDBProviderFactory(config =setting, db_client=app.db_client)
 
     # generating client
-    app.generation_client = llm_provider_factory.create(provider = setting.GENERATION_BACEND)
+    app.generation_client = llm_provider_factory.create(provider = setting.GENERATION_BACKEND)
     app.generation_client.set_generation_model(model_id= setting.GENERATION_MODEL_ID)
     
     # embedding client 
@@ -69,6 +70,7 @@ async def shutdown_span():
     #app.mongo_conn.close()
     await app.db_engine.dispose()
     await app.vectordb_client.disconnect()
+    await close_shared_client()
 
 
 #app.router.lifespan.on_startup.append(startup_span)

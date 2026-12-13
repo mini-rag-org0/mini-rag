@@ -57,7 +57,8 @@ class CoHereProvider(LLMInterface):
              return None
         
         max_output_tokens = max_output_tokens if max_output_tokens else self.default_generation_max_output_tokens
-        temperature = temperature if temperature else self.default_generation_temprature 
+        # 'is not None' so an explicit temperature of 0 is respected
+        temperature = temperature if temperature is not None else self.default_generation_temprature 
         
         response = await self.client.chat(
             model =self.generation_model_id,

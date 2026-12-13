@@ -170,6 +170,7 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
     
     no_records = 0
     no_files=0
+    failed_files = []
 
     chunk_model=await ChunkModel.create_instance(
             db_client=request.app.db_client
@@ -194,6 +195,7 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
 
         if file_content is None:
             logger.error(f"Error while processing file: {file_id}")
+            failed_files.append(file_id)
             continue
 
         file_chunks = process_controller.process_file_content(
@@ -204,13 +206,12 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
         )
 
         if file_chunks is None or len(file_chunks) == 0:
-            return JSONResponse(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                content={
-                    "signal": ResponseSignal.PROCESSING_FAILED.value
-                }
-            )
-            
+            # e.g. a scanned PDF with no text layer. Skip it instead of aborting
+            # the whole batch halfway through (earlier files were already saved).
+            logger.warning(f"No chunks produced for file: {file_id}")
+            failed_files.append(file_id)
+            continue
+
         file_chunks_records=[
             DataChunk(
                 chunk_text=chunk.page_content,
@@ -234,7 +235,8 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
         content={
             "signal": ResponseSignal.PROCESSING_SUCCESS.value,
             "inserted_chunks": no_records,
-            "processed_files":no_files
+            "processed_files":no_files,
+            "failed_files": failed_files,
 
         }
     )
