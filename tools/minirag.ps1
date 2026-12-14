@@ -12,13 +12,14 @@
   .\tools\minirag.ps1 rebuild                        # re-chunk and re-index every file in the project
   .\tools\minirag.ps1 ask "What is Nipah virus?"
   .\tools\minirag.ps1 info                           # how many vectors are indexed
+  .\tools\minirag.ps1 ui                             # open the Streamlit chat page (http://localhost:8501), connected to the server
   Add  -Project 3  to work on another project.
 
   Only PDF and TXT files, up to 10 MB each.
 #>
 param(
     [Parameter(Position = 0, Mandatory = $true)]
-    [ValidateSet("setup-key", "list", "upload", "delete", "rebuild", "ask", "info")]
+    [ValidateSet("setup-key", "list", "upload", "delete", "rebuild", "ask", "info", "ui")]
     [string]$Command,
 
     [Parameter(Position = 1, ValueFromRemainingArguments = $true)]
@@ -141,6 +142,18 @@ switch ($Command) {
         Show-Files
     }
     "rebuild" { Invoke-Rebuild; Show-Files }
+    "ui" {
+        # Streamlit runs on this laptop and sends every question to the server.
+        $py = Join-Path $env:USERPROFILE "miniconda3\envs\mini-rag-app\python.exe"
+        if (-not (Test-Path $py)) { throw "Python environment not found: $py" }
+        $env:MINIRAG_API_KEY = Get-ApiKey
+        $env:MINIRAG_API_URL = $BaseUrl
+        $env:MINIRAG_PROJECT_ID = "$Project"
+        Write-Host "Opening http://localhost:8501 (project $Project, server $BaseUrl). Press Ctrl+C here to stop it." -ForegroundColor Cyan
+        # headless: skip Streamlit's first-run e-mail question; open the page ourselves once it is up
+        Start-Job { Start-Sleep -Seconds 4; Start-Process "http://localhost:8501" } | Out-Null
+        & $py -m streamlit run (Join-Path $PSScriptRoot "..\src\app.py") --server.port 8501 --server.headless true --browser.gatherUsageStats false
+    }
     "ask" {
         if (-not $Args2) { throw "Write a question in quotes." }
         $r = Invoke-Api POST "/api/v1/nlp/index/answer/$Project" @{ text = ($Args2 -join " "); limit = 5 }

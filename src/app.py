@@ -19,7 +19,8 @@ MINIRAG_API_KEY = os.getenv("MINIRAG_API_KEY", "")
 st.sidebar.header("⚙️ الإعدادات")
 
 # اختيار المشروع
-project_id = st.sidebar.number_input("📂 Project ID", min_value=1, value=1, step=1)
+project_id = st.sidebar.number_input("📂 Project ID", min_value=1,
+                                     value=int(os.getenv("MINIRAG_PROJECT_ID", "2")), step=1)
 
 # عرض المصادر (Toggle)
 show_sources = st.sidebar.toggle("📄 عرض المصادر", value=False,
@@ -69,7 +70,7 @@ def detect_language(text: str) -> dict:
 
 # ==============  Sources ==============
 def source_label(src: dict) -> str:
-    name = src.get("file_name") or "ملف غير معروف"
+    name = src.get("title") or src.get("file_name") or "ملف غير معروف"
     start, end = src.get("page_start"), src.get("page_end")
     if start is None:
         return name

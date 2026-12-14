@@ -41,6 +41,7 @@ Reads `API_KEY` from the server over SSH and saves it in your Windows user setti
 | Re-chunk and re-index everything | `.\tools\minirag.ps1 rebuild` |
 | Ask a question (like WhatsApp) | `.\tools\minirag.ps1 ask "What happened in Zambia?"` |
 | Count indexed vectors | `.\tools\minirag.ps1 info` |
+| Open the Streamlit chat page | `.\tools\minirag.ps1 ui` (opens http://localhost:8501; Ctrl+C stops it) |
 | Work on another project | add `-Project 3` to any command |
 
 ### What happens behind each command
@@ -193,7 +194,8 @@ After editing `.env.app`: `sudo systemctl restart minirag.service`.
 | Browser warns about the certificate | renewal failed | `sudo certbot renew` on the server |
 | Nothing works | a container stopped | `sudo docker ps`, then `sudo systemctl restart minirag.service` |
 | Answers are words in reverse order, or "not in the documents" for an Arabic PDF | visually-ordered PDF | see *Arabic PDFs whose words come out backwards* |
-| Streamlit page says `401` | it has no API key | set `MINIRAG_API_KEY` for Streamlit to the same value as the server's `API_KEY` |
+| Streamlit page says `401` | it has no API key | start it with `.\tools\minirag.ps1 ui` (it passes the key); if it still fails, run `setup-key` |
+| Streamlit says it can't reach the server | started with `streamlit run` directly, so it looks at `localhost:8000` | use `.\tools\minirag.ps1 ui` |
 | Server slow or containers restarting | out of memory | check `free -h`; add swap (below) |
 
 ### Adding swap (one time)
