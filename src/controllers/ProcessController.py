@@ -150,7 +150,10 @@ class ProcessController(BaseController):
         or a few whole articles. Pass section_pattern=None to turn this off.
         """
         if min_section_chars is None:
-            min_section_chars = chunk_size // 4
+            # Only near-empty articles are merged: a one-line article such as
+            # "مادة (23) مكافأة ... أجر شهر عن كل سنة" glued to a long unrelated one
+            # was outranked in search by the long one's topic.
+            min_section_chars = chunk_size // 10
 
         # (line, page_number or None) for every non-empty line, in order
         lines = []

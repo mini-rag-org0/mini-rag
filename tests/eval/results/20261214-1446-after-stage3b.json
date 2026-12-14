@@ -1,0 +1,945 @@
+{
+ "label": "after-stage3b",
+ "k": 5,
+ "summary": {
+  "retrieval_hit@k": "31/34 (91%)",
+  "mrr": 0.772,
+  "answer_correct": "32/34 (94%)",
+  "refused_when_not_in_docs": "4/4 (100%)",
+  "refused_wrongly": "3/34 (8%)",
+  "english_reply_to_english": "4/4 (100%)",
+  "avg_seconds": 3.2
+ },
+ "rows": [
+  {
+   "id": "L01",
+   "q": "كم مدة الإجازة السنوية للعامل في القطاع الأهلي؟",
+   "retrieval_rank": 4,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "مدة الإجازة السنوية للعامل في القطاع الأهلي بالكويت هي ثلاثين يوم، ويستحقها العامل بعد ما يقضي تسعة أشهر على الأقل في خدمة صاحب العمل. ولا تُحسب ضمن الإجازة السنوية أيام العطل الرسمية أو الإجازات المرضية اللي تصادف خلال الإجازة. ويستحق العامل إجازة عن كسور السنة بنسبة ما قضاه منها في العمل، حتى لو كانت السنة الأولى من الخدمة.  \n(قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 70)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.8"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 5.0
+  },
+  {
+   "id": "L02",
+   "q": "متى يستحق العامل إجازته السنوية عن السنة الأولى؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "حسب قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، العامل يستحق إجازته السنوية عن السنة الأولى بعد ما يقضي تسعة أشهر على الأقل في خدمة صاحب العمل. (المادة 70)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.8
+  },
+  {
+   "id": "L03",
+   "q": "كم مدة إجازة الوضع للمرأة العاملة الحامل؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "مدة إجازة الوضع للمرأة العاملة الحامل هي سبعين يوماً مدفوعة الأجر، بشرط أن يتم الوضع خلالها.  \n(قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 24)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.4",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.4",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.3
+  },
+  {
+   "id": "L04",
+   "q": "هل يجوز إنهاء خدمة العاملة أثناء إجازة الوضع؟",
+   "retrieval_rank": 5,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "لا، ما يجوز لصاحب العمل إنهاء خدمة العاملة أثناء تمتعها بإجازة الوضع أو إذا انقطعت عن العمل بسبب مرض يثبت بشهادة طبية إنه نتيجة للحمل أو الوضع. هذا حسب المادة 24 من قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010.",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.6",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.5",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.4"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.5
+  },
+  {
+   "id": "L05",
+   "q": "كم ساعة رضاعة تستحق المرأة العاملة أثناء العمل؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "حسب قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 25، المرأة العاملة تستحق ساعتين للرضاعة أثناء العمل، وذلك حسب الشروط والأوضاع اللي تحددها الوزارة.  \n(قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 25)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.4",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.4",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.3",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.9
+  },
+  {
+   "id": "L06",
+   "q": "ما هو الحد الأدنى لسن تشغيل العامل في القطاع الأهلي؟",
+   "retrieval_rank": 5,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "حسب قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، يُحظر تشغيل من يقل سنهم عن خمس عشرة سنة ميلادية. يعني الحد الأدنى لسن تشغيل العامل هو 15 سنة.  \n(قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 19)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.8",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.4",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.2",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.8",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.3"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.6
+  },
+  {
+   "id": "L07",
+   "q": "ما هو الحد الأقصى لساعات عمل الأحداث يوميا؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "حسب المادة 21 من قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، الحد الأقصى لساعات عمل الأحداث هو ست ساعات يومياً، بشرط عدم تشغيلهم أكثر من أربع ساعات متواصلة تتلوها فترة راحة لا تقل عن ساعة.",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.3",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.3",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.9
+  },
+  {
+   "id": "L08",
+   "q": "كم مدة فترة التجربة القصوى في عقد العمل؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "مدة فترة التجربة القصوى في عقد العمل بالكويت هي مائة يوم عمل، وما يجوز تزيد عن هالمدة.  \n(قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 32)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.5",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.4",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.3",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.6",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.1
+  },
+  {
+   "id": "L09",
+   "q": "كم مدة الإخطار قبل إنهاء عقد العمل غير محدد المدة للعامل بأجر شهري؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "مدة الإخطار قبل إنهاء عقد العمل غير محدد المدة للعامل المعين بأجر شهري لازم تكون قبل ثلاثة أشهر على الأقل.  \n(قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 44)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.6",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.14",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.9
+  },
+  {
+   "id": "L10",
+   "q": "كيف تحسب مكافأة نهاية الخدمة للعامل الذي يتقاضى أجرا شهريا؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "حسب قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، مكافأة نهاية الخدمة للعامل اللي يتقاضى أجره بالشهر تنحسب كالتالي:\n\n- أجر خمسة عشر يوم عن كل سنة من السنوات الخمس الأولى.\n- أجر شهر عن كل سنة من السنوات اللي بعدها.\n- بس لازم ما تزيد المكافأة في مجموعها عن أجر سنة ونص.\n- ويستحق العامل مكافأة عن كسور السنة بنسبة ما قضاه منها في العمل.\n- وتستقطع من مكافأة نهاية الخدمة أي ديون أو قروض على العامل.\n- ويراعى أحكام قانون التأمينات الاجتماعية، وصاحب العمل يدفع صافي الفرق بين اللي دفعه للتأمينات والمبالغ المستحقة عن مكافأة نهاية الخدمة.\n\n(المصدر: قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 51)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.6",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.7
+  },
+  {
+   "id": "L11",
+   "q": "ما هو الحد الأقصى لمكافأة نهاية الخدمة للعامل بأجر شهري؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "حسب قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، الحد الأقصى لمكافأة نهاية الخدمة للعامل اللي يتقاضى أجره بالشهر هو \"أجر سنة ونصف\" فقط، مثل ما هو مذكور في المادة 51 من القانون.  \n(المصدر: قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 51)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.6",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.4
+  },
+  {
+   "id": "L12",
+   "q": "كم عدد ساعات العمل اليومية والأسبوعية المسموح بها في قانون العمل؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "حسب قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، عدد ساعات العمل اليومية المسموح فيها هو 8 ساعات باليوم، وعدد ساعات العمل الأسبوعية 48 ساعة بالأسبوع. أما في شهر رمضان المبارك، تكون ساعات العمل 6 ساعات باليوم أو 36 ساعة بالأسبوع. ويجوز تقليل ساعات العمل في الأعمال المرهقة أو المضرة بالصحة أو لظروف قاسية بقرار من الوزير.  \n(المصدر: قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 64)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.3",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9"
+   ],
+   "refused": true,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.4
+  },
+  {
+   "id": "L13",
+   "q": "كم ساعات العمل في شهر رمضان؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "ساعات العمل في شهر رمضان المبارك بالكويت تكون ستة وثلاثين ساعة أسبوعياً، حسب ما هو مذكور في المادة 64 من قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010.",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.3",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.3",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.16"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.5
+  },
+  {
+   "id": "L14",
+   "q": "ما الحد الأقصى للعمل الإضافي في اليوم الواحد؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "حسب قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، الحد الأقصى لساعات العمل الإضافي في اليوم الواحد هو ساعتين فقط. (المادة 66)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.3",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.8
+  },
+  {
+   "id": "L15",
+   "q": "ما مدة الراحة الأسبوعية للعامل؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "مدة الراحة الأسبوعية للعامل هي أربع وعشرون ساعة متصلة عقب كل ستة أيام عمل، وتكون مدفوعة الأجر. إذا اشتغل العامل يوم راحته الأسبوعية بسبب ظروف العمل، يتقاضى على الأقل 50% من أجره الأصلي زيادة ويعوض بيوم راحة آخر.  \n(قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 67)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.4",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.7
+  },
+  {
+   "id": "L16",
+   "q": "كم يوما من الإجازة المرضية يستحقها العامل بأجر كامل؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "حسب قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 69، العامل يستحق خمسة عشر يوماً إجازة مرضية بأجر كامل خلال السنة.  \n(المصدر: قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 69)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.12",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.9
+  },
+  {
+   "id": "L17",
+   "q": "كم مدة إجازة الحج للعامل ومتى يستحقها؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "مدة إجازة الحج للعامل هي واحد وعشرون يوم مدفوعة الأجر، ويستحقها إذا أمضى سنتين متصلتين في خدمة صاحب العمل، بشرط إنه ما يكون قد أدى الفريضة قبل ذلك.\n\n(قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 76)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 4.8
+  },
+  {
+   "id": "L18",
+   "q": "كم يوم إجازة يستحق العامل عند وفاة أحد أقاربه من الدرجة الأولى؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "حسب قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 77، العامل له حق في إجازة بأجر كامل مدتها ثلاثة أيام في حالة وفاة أحد أقاربه من الدرجة الأولى.  \n(المصدر: قانون العمل في القطاع الأهلي الكويتي رقم 6 لسنة 2010، المادة 77)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.2
+  },
+  {
+   "id": "D01",
+   "q": "هل يجوز لصاحب العمل الاحتفاظ بجواز سفر العامل المنزلي؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt"
+   ],
+   "answer": "حسب قانون العمالة المنزلية الكويتي رقم 68 لسنة 2015، مادة (12)، لا يجوز لصاحب العمل الاحتفاظ بأي مستندات أو وثائق إثبات شخصية للعامل المنزلي مثل جواز السفر أو البطاقة المدنية، إلا إذا وافق العامل المنزلي على ذلك. يعني لازم يكون برضاه وموافقته، مو غصب.  \n(قانون العمالة المنزلية الكويتي رقم 68 لسنة 2015، مادة 12)",
+   "sources": [
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.2",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.2
+  },
+  {
+   "id": "D02",
+   "q": "ما الحد الأقصى لساعات عمل العامل المنزلي في اليوم؟",
+   "retrieval_rank": null,
+   "retrieval_ok": false,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "المستندات المتوفرة ما فيها أي معلومة عن الحد الأقصى لساعات عمل العامل المنزلي في اليوم.",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.3",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.4"
+   ],
+   "refused": true,
+   "missing": [
+    [
+     "12",
+     "اثني عشر",
+     "اثنتي عشره"
+    ]
+   ],
+   "answer_ok": false,
+   "seconds": 2.8
+  },
+  {
+   "id": "D03",
+   "q": "كم مكافأة نهاية الخدمة للعامل المنزلي؟",
+   "retrieval_rank": null,
+   "retrieval_ok": false,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt"
+   ],
+   "answer": "المستندات المتوفرة ما فيها أي معلومة عن مكافأة نهاية الخدمة للعامل المنزلي. كل التفاصيل اللي ذكرت عن مكافأة نهاية الخدمة تخص قانون العمل في القطاع الأهلي فقط، وما تم ذكر شي عن العمالة المنزلية في هالخصوص.",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.7",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None"
+   ],
+   "refused": true,
+   "missing": [
+    [
+     "شهر"
+    ],
+    [
+     "كل سنه",
+     "كل سنة",
+     "عن كل عام",
+     "سنويا"
+    ]
+   ],
+   "answer_ok": false,
+   "seconds": 3.1
+  },
+  {
+   "id": "D04",
+   "q": "ما هي النفقات التي يلتزم بها صاحب العمل تجاه العامل المنزلي؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt"
+   ],
+   "answer": "حسب قانون العمالة المنزلية الكويتي رقم 68 لسنة 2015، صاحب العمل يلتزم بإطعام العامل المنزلي وكسوته ونفقات علاجه وتمريضه وسكنه.  \n(المصدر: قانون العمالة المنزلية الكويتي رقم 68 لسنة 2015، المادة 9)",
+   "sources": [
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.8
+  },
+  {
+   "id": "D05",
+   "q": "كم مدة ضمان مكتب الاستقدام لاستمرارية العامل المنزلي؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt"
+   ],
+   "answer": "مدة ضمان مكتب الاستقدام لاستمرارية العامل المنزلي هي ستة أشهر. إذا صار خلال هالفترة أي عائق يمنع العامل من الاستمرار بالعمل وما كان لصاحب العمل يد فيه، أو إذا العامل أصيب بمرض أو إعاقة تمنعه من الشغل، أو صار مانع قانوني أو تم إبعاد العامل أو المكتب عطى معلومات غلط عن العامل أو العامل رفض يكمل الشغل أو اختفى، المكتب لازم يرجع العامل لبلده ويرد المبالغ اللي أخذها من صاحب العمل.  \n(قانون العمالة المنزلية الكويتي رقم 68 لسنة 2015، المادة 17)",
+   "sources": [
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.6
+  },
+  {
+   "id": "D06",
+   "q": "متى يجب دفع أجر العامل المنزلي؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt"
+   ],
+   "answer": "بحسب قانون العمالة المنزلية الكويتي رقم 68 لسنة 2015، لازم صاحب العمل يدفع أجر العامل المنزلي المتفق عليه في نهاية كل شهر، ويكون الدفع من تاريخ استلام العامل شغله فعلياً عند صاحب العمل. وما يجوز بأي حال من الأحوال خصم أي جزء من الراتب. (المادة 7 والمادة 8 من القانون)",
+   "sources": [
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 5.6
+  },
+  {
+   "id": "C01",
+   "q": "ما هو دين الدولة في الكويت وما مصدر التشريع؟",
+   "retrieval_rank": 3,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_EN.pdf"
+   ],
+   "answer": "دين الدولة في الكويت هو الإسلام، والشريعة الإسلامية مصدر رئيسي للتشريع.  \n(دستور دولة الكويت، المادة 2)",
+   "sources": [
+    "Kuwait_Constitution_EN.pdf p.4",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.24"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.5
+  },
+  {
+   "id": "C02",
+   "q": "ما هي اللغة الرسمية لدولة الكويت؟",
+   "retrieval_rank": 2,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf"
+   ],
+   "answer": "اللغة الرسمية لدولة الكويت هي اللغة العربية.  \n(دستور دولة الكويت، المادة 3)",
+   "sources": [
+    "Kuwait_Constitution_EN.pdf p.4",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.4",
+    "Kuwait_Constitution_EN.pdf p.2",
+    "Kuwait_Constitution_EN.pdf p.2"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.8
+  },
+  {
+   "id": "C03",
+   "q": "من يتولى السلطة التشريعية في الكويت؟",
+   "retrieval_rank": 4,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_EN.pdf"
+   ],
+   "answer": "السلطة التشريعية في الكويت يتولاها الأمير ومجلس الأمة وفقًا للدستور.  \n(دستور دولة الكويت، المادة 51)",
+   "sources": [
+    "Kuwait_Constitution_EN.pdf p.13",
+    "Kuwait_Constitution_EN.pdf p.10",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.17"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.8
+  },
+  {
+   "id": "C04",
+   "q": "كم عدد أعضاء مجلس الأمة المنتخبين؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_EN.pdf"
+   ],
+   "answer": "عدد أعضاء مجلس الأمة المنتخبين هو خمسين عضو، ينتخبون بطريق الانتخاب العام السري.  \n(دستور دولة الكويت، المادة 80)",
+   "sources": [
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.13",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.14"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.5
+  },
+  {
+   "id": "C05",
+   "q": "ما الحد الأدنى لسن عضو مجلس الأمة؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_EN.pdf"
+   ],
+   "answer": "حسب المادة 82 من دستور دولة الكويت، الحد الأدنى لسن عضو مجلس الأمة هو ثلاثين سنة ميلادية يوم الانتخاب.  \n(دستور دولة الكويت، المادة 82)",
+   "sources": [
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.14",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.28"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 3.2
+  },
+  {
+   "id": "C06",
+   "q": "كم مدة الفصل التشريعي لمجلس الأمة؟",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_AR.txt",
+    "Kuwait_Constitution_AR.txt"
+   ],
+   "answer": "مدة الفصل التشريعي لمجلس الأمة هي أربع سنوات ميلادية من تاريخ أول اجتماع له. ولا يجوز مد الفصل التشريعي إلا لضرورة في حالة الحرب، ويكون هذا المد بقانون.  \n(دستور دولة الكويت، المادة 83)",
+   "sources": [
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.14",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_AR.txt p.None"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.9
+  },
+  {
+   "id": "C07",
+   "q": "من يتولى السلطة القضائية في الكويت؟",
+   "retrieval_rank": null,
+   "retrieval_ok": false,
+   "top_files": [
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_AR.txt"
+   ],
+   "answer": "حسب المادة 53 من دستور دولة الكويت، السلطة القضائية تتولاها المحاكم باسم الأمير، وذلك في حدود الدستور.  \n(دستور دولة الكويت، المادة 53)",
+   "sources": [
+    "Kuwait_Constitution_EN.pdf p.24",
+    "Kuwait_Constitution_EN.pdf p.23",
+    "Kuwait_Constitution_EN.pdf p.24",
+    "Kuwait_Constitution_EN.pdf p.10",
+    "Kuwait_Constitution_AR.txt p.None"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "seconds": 2.8
+  },
+  {
+   "id": "E01",
+   "q": "Who exercises legislative power in Kuwait?",
+   "retrieval_rank": 2,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf"
+   ],
+   "answer": "According to Article 51 of the Constitution of the State of Kuwait, legislative power is vested in the Amir and the National Assembly.  \n(Source: Constitution of the State of Kuwait (English translation), Article 51, p. 10)",
+   "sources": [
+    "Kuwait_Constitution_EN.pdf p.13",
+    "Kuwait_Constitution_EN.pdf p.10",
+    "Kuwait_Constitution_EN.pdf p.10",
+    "Kuwait_Constitution_EN.pdf p.12",
+    "Kuwait_Constitution_EN.pdf p.14"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "language_ok": true,
+   "seconds": 3.0
+  },
+  {
+   "id": "E02",
+   "q": "How many members does the Kuwaiti National Assembly have?",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf",
+    "Kuwait_Constitution_EN.pdf"
+   ],
+   "answer": "According to Article 80 of the Constitution of the State of Kuwait, the National Assembly is composed of fifty members elected by general direct secret ballot in accordance with the provisions of the Electoral Law (Constitution of the State of Kuwait (English translation), Article 80, p. 13-14).",
+   "sources": [
+    "Kuwait_Constitution_EN.pdf p.13",
+    "Kuwait_Constitution_EN.pdf p.14",
+    "Kuwait_Constitution_EN.pdf p.14",
+    "Kuwait_Constitution_EN.pdf p.16",
+    "Kuwait_Constitution_EN.pdf p.18"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "language_ok": true,
+   "seconds": 2.9
+  },
+  {
+   "id": "E03",
+   "q": "How long is the annual leave for a private sector worker in Kuwait?",
+   "retrieval_rank": 1,
+   "retrieval_ok": true,
+   "top_files": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf",
+    "Kuwait_Labor_Law_6_2010_AR.pdf"
+   ],
+   "answer": "According to Article 70 of the Kuwait Private Sector Labor Law No. 6 of 2010, a worker is entitled to thirty days of paid annual leave. The worker becomes eligible for annual leave after completing at least nine months of service with the employer. Official holidays and sick leave days that fall within the annual leave period are not counted as part of the annual leave. The worker is also entitled to leave for fractions of the year proportionally.  \n(Source: Kuwait Private Sector Labor Law No. 6 of 2010, Article 70)",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.10",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.9"
+   ],
+   "refused": false,
+   "missing": [],
+   "answer_ok": true,
+   "language_ok": true,
+   "seconds": 3.9
+  },
+  {
+   "id": "N01",
+   "q": "ما هي عقوبة السرقة في قانون الجزاء الكويتي؟",
+   "answer": "المستندات المتوفرة لا تتضمن هذه المعلومة. ما في أي نص يوضح عقوبة السرقة في قانون الجزاء الكويتي.",
+   "sources": [
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.16",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.17",
+    "Kuwait_Labor_Law_6_2010_AR.pdf p.17",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_AR.txt p.None"
+   ],
+   "refused": true,
+   "answer_ok": true,
+   "seconds": 3.0
+  },
+  {
+   "id": "N02",
+   "q": "كم رسوم تجديد الإقامة في الكويت؟",
+   "answer": "المستندات المتوفرة لا تتضمن هالمعلومة عن رسوم تجديد الإقامة في الكويت.",
+   "sources": [
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.7",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.21"
+   ],
+   "refused": true,
+   "answer_ok": true,
+   "seconds": 2.0
+  },
+  {
+   "id": "N03",
+   "q": "ما هي شروط الحصول على رخصة قيادة في الكويت؟",
+   "answer": "المستندات المتوفرة ما فيها معلومات عن شروط الحصول على رخصة قيادة في الكويت.",
+   "sources": [
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.14",
+    "Kuwait_Domestic_Workers_Law_68_2015_AR.txt p.None",
+    "Kuwait_Constitution_AR.txt p.None",
+    "Kuwait_Constitution_EN.pdf p.28"
+   ],
+   "refused": true,
+   "answer_ok": true,
+   "seconds": 2.1
+  },
+  {
+   "id": "N04",
+   "q": "What is the corporate income tax rate in Kuwait?",
+   "answer": "The available documents do not include information about the corporate income tax rate in Kuwait.",
+   "sources": [
+    "Kuwait_Constitution_EN.pdf p.10",
+    "Kuwait_Constitution_EN.pdf p.21",
+    "Kuwait_Constitution_EN.pdf p.7",
+    "Kuwait_Constitution_EN.pdf p.21",
+    "Kuwait_Constitution_EN.pdf p.6"
+   ],
+   "refused": true,
+   "answer_ok": true,
+   "language_ok": true,
+   "seconds": 2.0
+  }
+ ]
+}

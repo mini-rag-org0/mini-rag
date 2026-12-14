@@ -61,6 +61,11 @@ cc = pc.process_simpler_splitter([chap], [{}], chunk_size=1000, overlap_size=150
 check("chapter title moves with the next article", cc[-1].page_content.split("\n")[:3],
       ["الباب السابع", "مكافأة نهاية الخدمة", "مادة (23)"])
 check("previous article no longer ends with the chapter title", cc[0].page_content.endswith("الخدمة"), False)
+oneline = "\n".join(["مادة (21)", "يحظر تشغيل من تقل أعمارهم عن 21 سنة أو تزيد على 60 سنة ميلادية، ويجوز للوزير المختص الاستثناء من شرط السن في الحالات التي يحددها.",
+                     "مادة (22)", body, body])
+check("a one-sentence article gets its own chunk",
+      [c.page_content.split("\n")[0] for c in pc.process_simpler_splitter([oneline], [{}], chunk_size=1000, overlap_size=150)],
+      ["مادة (21)", "مادة (22)"])
 
 tiny = "\n".join(["مادة (1)", "قصير.", "مادة (2)", "قصير أيضاً.", "مادة (3)", body])
 small = pc.process_simpler_splitter([tiny], [{}], chunk_size=1000, overlap_size=150)

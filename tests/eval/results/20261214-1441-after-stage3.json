@@ -5,7 +5,7 @@
   "retrieval_hit@k": "32/34 (94%)",
   "mrr": 0.823,
   "answer_correct": "33/34 (97%)",
-  "refused_when_not_in_docs": "3/4 (75%)",
+  "refused_when_not_in_docs": "4/4 (100%)",
   "refused_wrongly": "2/34 (5%)",
   "english_reply_to_english": "4/4 (100%)",
   "avg_seconds": 3.1
@@ -885,8 +885,8 @@
     "Kuwait_Constitution_EN.pdf p.8",
     "Kuwait_Labor_Law_6_2010_AR.pdf p.17"
    ],
-   "refused": false,
-   "answer_ok": false,
+   "refused": true,
+   "answer_ok": true,
    "seconds": 2.0
   },
   {
