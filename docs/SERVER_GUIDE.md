@@ -161,6 +161,23 @@ It prints, and saves in `tests/eval/results/`:
 
 Run it before and after changing prompts, models or chunking, and compare. Each run costs a few cents of OpenAI usage. `--only L01,D03` runs selected questions; `--rescore <file>` re-scores a saved run after you edit the scoring rules.
 
+### Company-documents benchmark (project 3)
+Project 3 holds 1,000 English documents (Google Drive, Confluence, Jira) of a fictional company from
+[EnterpriseRAG-Bench](https://github.com/onyx-dot-app/EnterpriseRAG-Bench) (MIT licence): every gold
+document of the 180 questions that only need those sources, plus 726 random ones as distractors.
+The downloaded release files live in `D:\projects\mini-rag-main\enterprise-bench\zips`.
+
+| Step | Command |
+|---|---|
+| Rebuild the 1,000-document slice | `python tests\eval\enterprise\prepare.py --bench D:\projects\mini-rag-main\enterprise-bench` |
+| Upload + chunk + index into project 3 (resumable) | `python tests\eval\enterprise\upload.py --bench ... --project 3` |
+| Ask the 200 questions and score | `python tests\eval\enterprise\run.py --bench ... --label my-change` |
+| Also grade with an OpenAI judge | add `--judge` (needs `OPENAI_API_KEY` set on the laptop) |
+
+Scores: `doc_hit@5` (a gold document was among the 5 sources), `doc_recall@5`, `fact_match` (rough:
+key numbers and names of each expected fact found in the answer), wrong and correct refusals.
+Each run also writes an `.answers.jsonl` file in the benchmark's official format.
+
 ### Models and limits (`docker/env/.env.app` on the server)
 | Setting | Value | Notes |
 |---|---|---|
