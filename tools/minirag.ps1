@@ -7,6 +7,7 @@
   .\tools\minirag.ps1 list                           # files in project 2 (the WhatsApp bot's project)
   .\tools\minirag.ps1 upload C:\docs\a.pdf C:\docs\b.pdf
   .\tools\minirag.ps1 upload C:\docs\law.pdf -Title "Kuwait Labor Law No. 6 of 2010"   # one file, with a readable title
+  Add -NoRebuild to upload several files and index once at the end with "rebuild".
   .\tools\minirag.ps1 delete 12                      # 12 = asset_id from "list"
   .\tools\minirag.ps1 rebuild                        # re-chunk and re-index every file in the project
   .\tools\minirag.ps1 ask "What is Nipah virus?"
@@ -25,6 +26,7 @@ param(
 
     [int]$Project = 2,
     [string]$Title = "",
+    [switch]$NoRebuild,
     [int]$ChunkSize = 1000,
     [int]$Overlap = 150,
     [string]$BaseUrl = "https://ibrahem-basem.duckdns.org",
@@ -123,7 +125,8 @@ switch ($Command) {
             else { Write-Host "FAILED    $(Split-Path $p -Leaf): $($r.Body.signal)" -ForegroundColor Red }
         }
         Write-Host ""
-        Invoke-Rebuild
+        if ($NoRebuild) { Write-Host "Skipped indexing (-NoRebuild). Run 'rebuild' when all files are uploaded." -ForegroundColor Yellow }
+        else { Invoke-Rebuild }
         Show-Files
     }
     "delete" {

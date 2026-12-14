@@ -55,6 +55,13 @@ check("every chunk starts with its heading", [c.page_content.split("\n")[0] for 
       ["مادة (1)", "مادة (2)", "مادة (3)"])
 check("no overlap carried into the next article", any("مادة (1)" in c.page_content for c in chunks[1:]), False)
 
+chap = "\n".join(["مادة (22)", body, body, body, "الباب السابع", "مكافأة نهاية الخدمة", "مادة (23)",
+                  "يستحق العامل مكافأة تعادل أجر شهر عن كل سنة."])
+cc = pc.process_simpler_splitter([chap], [{}], chunk_size=1000, overlap_size=150)
+check("chapter title moves with the next article", cc[-1].page_content.split("\n")[:3],
+      ["الباب السابع", "مكافأة نهاية الخدمة", "مادة (23)"])
+check("previous article no longer ends with the chapter title", cc[0].page_content.endswith("الخدمة"), False)
+
 tiny = "\n".join(["مادة (1)", "قصير.", "مادة (2)", "قصير أيضاً.", "مادة (3)", body])
 small = pc.process_simpler_splitter([tiny], [{}], chunk_size=1000, overlap_size=150)
 check("very short articles are merged, not one tiny chunk each", len(small), 1)

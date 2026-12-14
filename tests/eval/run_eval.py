@@ -33,6 +33,8 @@ REFUSAL_MARKERS = [
     "لم تذكر", "لم يذكر", "لا تذكر", "لا يذكر", "ما ذكر", "ما فيه", "ما في معلومات", "لا تشير", "لم تشر",
     "خارج نطاق", "ليست متوفره", "ليست متاحه", "غير متاحه", "ما عندي معلومات", "ما عندي اي معلومات",
     "لا تتوفر لدي", "لا املك معلومات", "ليس لدي معلومات",
+    "المستندات المتوفره لا تتضمن", "المستندات المتوفره ما تتضمن", "المستندات المتوفره ما فيها",
+    "المستندات المتوفره لا تحتوي", "do not cover", "does not cover", "don't cover",
     # English
     "not contain", "no information", "not mentioned", "does not", "doesn't", "not provided", "not available",
     "unable to find", "couldn't find", "could not find", "not include", "not covered", "no mention",

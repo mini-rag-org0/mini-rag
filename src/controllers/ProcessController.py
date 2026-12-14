@@ -32,6 +32,13 @@ SECTION_START = re.compile(
 )
 
 
+def is_heading_line(line: str) -> bool:
+    """A short title-like line: no sentence punctuation at the end, not an article heading."""
+    line = line.strip()
+    return (0 < len(line) <= 60 and not line.endswith((".", "،", ":", ";", "؛"))
+            and not SECTION_START.match(line))
+
+
 def title_from_file_name(file_name: str) -> str:
     """"Kuwait_Labor_Law_6_2010.pdf" -> "Kuwait Labor Law 6 2010"."""
     stem = os.path.splitext(file_name)[0]
@@ -177,8 +184,18 @@ class ProcessController(BaseController):
         for item in lines:
             if section_pattern is not None and section_pattern.match(item[0]):
                 if has_new_content and current_len >= min_section_chars:
+                    # Chapter titles just before the article ("الباب السابع",
+                    # "مكافأة نهاية الخدمة") belong to it, not to the previous one.
+                    carry = []
+                    while (len(carry) < 4 and len(current_chunk_lines) > len(carry) + 1
+                           and is_heading_line(current_chunk_lines[-1 - len(carry)][0])):
+                        carry.insert(0, current_chunk_lines[-1 - len(carry)])
+                    if carry:
+                        current_chunk_lines = current_chunk_lines[:-len(carry)]
                     chunks.append(make_chunk(current_chunk_lines))
-                    current_chunk_lines, current_len, has_new_content = [], 0, False
+                    current_chunk_lines = carry
+                    current_len = sum(len(ln) + len(splitter_tag) for ln, _ in carry)
+                    has_new_content = False
                 elif not has_new_content:
                     # only overlap from the previous article: don't carry it into a new one
                     current_chunk_lines, current_len = [], 0
