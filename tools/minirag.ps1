@@ -6,6 +6,7 @@
   .\tools\minirag.ps1 setup-key                      # one time: copy the API key from the server into your Windows user settings
   .\tools\minirag.ps1 list                           # files in project 2 (the WhatsApp bot's project)
   .\tools\minirag.ps1 upload C:\docs\a.pdf C:\docs\b.pdf
+  .\tools\minirag.ps1 upload C:\docs\law.pdf -Title "Kuwait Labor Law No. 6 of 2010"   # one file, with a readable title
   .\tools\minirag.ps1 delete 12                      # 12 = asset_id from "list"
   .\tools\minirag.ps1 rebuild                        # re-chunk and re-index every file in the project
   .\tools\minirag.ps1 ask "What is Nipah virus?"
@@ -23,6 +24,7 @@ param(
     [string[]]$Args2,
 
     [int]$Project = 2,
+    [string]$Title = "",
     [int]$ChunkSize = 1000,
     [int]$Overlap = 150,
     [string]$BaseUrl = "https://ibrahem-basem.duckdns.org",
@@ -40,7 +42,7 @@ function Get-ApiKey {
 }
 
 # Calls the API with curl.exe (built into Windows) and returns @{ Code = 200; Body = <object> }
-function Invoke-Api([string]$Method, [string]$Path, $Body = $null, [string]$UploadFile = $null) {
+function Invoke-Api([string]$Method, [string]$Path, $Body = $null, [string]$UploadFile = $null, [string]$UploadTitle = "") {
     $key = Get-ApiKey
     $curlArgs = @("-s", "-S", "--max-time", "900", "-X", $Method, "-H", "X-API-Key: $key", "-w", "`n%{http_code}")
     $tmp = $null
@@ -52,6 +54,12 @@ function Invoke-Api([string]$Method, [string]$Path, $Body = $null, [string]$Uplo
     if ($UploadFile) {
         $type = if ($UploadFile -match "\.pdf$") { "application/pdf" } else { "text/plain" }
         $curlArgs += @("-F", "file=@$UploadFile;type=$type")
+        if ($UploadTitle) {
+            # Sent from a UTF-8 file so Arabic titles arrive intact
+            $tmp = [IO.Path]::GetTempFileName()
+            [IO.File]::WriteAllText($tmp, $UploadTitle, (New-Object Text.UTF8Encoding $false))
+            $curlArgs += @("-F", "title=<$tmp")
+        }
     }
     try { $lines = & curl.exe @curlArgs "$BaseUrl$Path" }
     finally { if ($tmp) { Remove-Item $tmp -ErrorAction SilentlyContinue } }
@@ -69,7 +77,7 @@ function Show-Files {
     $r = Invoke-Api GET "/api/v1/data/files/$Project"
     $b = $r.Body
     Write-Host "Project $Project : $($b.files_count) file(s), $($b.total_chunks) chunk(s)" -ForegroundColor Cyan
-    $b.files | Select-Object asset_id, file_name, size_kb, chunks | Format-Table -AutoSize | Out-Host
+    $b.files | Select-Object asset_id, file_name, title, size_kb, chunks | Format-Table -AutoSize | Out-Host
     if (@($b.files | Where-Object { $_.chunks -eq 0 }).Count -gt 0) {
         Write-Host "Files with 0 chunks are not searchable yet. Run:  .\tools\minirag.ps1 rebuild" -ForegroundColor Yellow
     }
@@ -107,9 +115,10 @@ switch ($Command) {
     }
     "upload" {
         if (-not $Args2) { throw "Give one or more file paths." }
+        if ($Title -and $Args2.Count -gt 1) { throw "-Title works with one file at a time." }
         foreach ($f in $Args2) {
             $p = (Resolve-Path $f).Path
-            $r = Invoke-Api POST "/api/v1/data/upload/$Project" -UploadFile $p
+            $r = Invoke-Api POST "/api/v1/data/upload/$Project" -UploadFile $p -UploadTitle $Title
             if ($r.Code -eq 200) { Write-Host "uploaded  $(Split-Path $p -Leaf)  (asset_id $($r.Body.file_id))" -ForegroundColor Green }
             else { Write-Host "FAILED    $(Split-Path $p -Leaf): $($r.Body.signal)" -ForegroundColor Red }
         }
@@ -122,7 +131,7 @@ switch ($Command) {
         $id = [int]$Args2[0]
         $file = (Invoke-Api GET "/api/v1/data/files/$Project").Body.files | Where-Object { $_.asset_id -eq $id }
         if (-not $file) { throw "No file with asset_id $id in project $Project." }
-        $answer = Read-Host "Delete '$($file.file_name)' and its $($file.chunks) chunks from project $Project? This cannot be undone. Type yes"
+        $answer = Read-Host "Delete '$($file.file_name)' and its $($file.chunks) chunks from project ${Project}? This cannot be undone. Type yes"
         if ($answer -ne "yes") { Write-Host "Cancelled."; return }
         $r = Invoke-Api DELETE "/api/v1/data/delete/$($Project)?asset_id=$id"
         Write-Host "deleted: $($r.Body.deleted_assets) file, $($r.Body.deleted_chunks) chunks (their vectors too)" -ForegroundColor Green

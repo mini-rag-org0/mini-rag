@@ -1,4 +1,5 @@
-from fastapi import FastAPI, APIRouter, Depends, UploadFile, status , Request
+from fastapi import FastAPI, APIRouter, Depends, UploadFile, status , Request, Form
+from typing import Optional
 from fastapi.responses import JSONResponse
 from controllers import DataController,ProcessController,ProjectController,NLPController
 from helpers.config import get_setting, Setting
@@ -26,7 +27,10 @@ data_router = APIRouter(
 
 @data_router.post("/upload/{project_id}")
 async def upload_data( request: Request,project_id: int,file: UploadFile,
+                      title: Optional[str] = Form(None),
                       app_setting: Setting = Depends(get_setting)):
+    """Upload one file. Optional form field "title" (e.g. the law's full Arabic name)
+    is stored with the file and written at the top of each of its chunks."""
     
 
     project_model = await ProjectModel.create_instance(
@@ -83,7 +87,8 @@ async def upload_data( request: Request,project_id: int,file: UploadFile,
         asset_project_id =project.project_id,
         asset_type = AssetTypeEnum.FILE.value,
         asset_name = file_id,
-        asset_size = os.path.getsize(file_path)
+        asset_size = os.path.getsize(file_path),
+        asset_config = {"title": title.strip()} if title and title.strip() else None,
     )
 
     asset_record =await asset_model.create_asset(asset=asser_resource)
@@ -142,7 +147,7 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
 
 
         project_files_ids = {
-            asset_record.asset_id : asset_record.asset_name
+            asset_record.asset_id : (asset_record.asset_name, (asset_record.asset_config or {}).get("title"))
         }
     else:
             project_files = await asset_model.get_all_project_assets(
@@ -152,7 +157,7 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
 
 
             project_files_ids = {
-            record.asset_id: record.asset_name
+            record.asset_id: (record.asset_name, (record.asset_config or {}).get("title"))
             for record in project_files
         }
 
@@ -189,7 +194,7 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
 
 
 
-    for asset_id,file_id in project_files_ids.items():
+    for asset_id, (file_id, file_title) in project_files_ids.items():
 
         file_content = await process_controller.get_file_content(file_id=file_id)
 
@@ -202,7 +207,8 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
             file_content= file_content,
             file_id=file_id,
             chunk_size=chunk_size,
-            overlap_size=overlap_size
+            overlap_size=overlap_size,
+            title=file_title,
         )
 
         if file_chunks is None or len(file_chunks) == 0:
@@ -256,6 +262,7 @@ async def list_files(request: Request, project_id: int):
         {
             "asset_id": asset.asset_id,
             "file_name": process_controller.get_display_file_name(asset.asset_name),
+            "title": (asset.asset_config or {}).get("title"),
             "stored_name": asset.asset_name,
             "size_kb": round(asset.asset_size / 1024, 1),
             "chunks": chunks,

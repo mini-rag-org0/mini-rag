@@ -117,7 +117,7 @@ check("soft hyphen / RLM removed", normalize_text("قانون\u00ad العمل\u
 check("normal Arabic unchanged", normalize_text("المادة 23"), "المادة 23")
 ch = pc.process_file_content(file_content=[type("D", (), {"page_content": shaped, "metadata": {"page": 0}})()],
                              file_id="abcdefghijkl_law.pdf", chunk_size=100, overlap_size=0)
-check("chunks are stored normalized", ch[0].page_content, "قانون العمل")
+check("chunks are stored normalized", ch[0].page_content.split("\n")[-1], "قانون العمل")
 
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

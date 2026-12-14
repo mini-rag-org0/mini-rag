@@ -4,33 +4,33 @@ from string import Template
 
 ### System ###
 
-system_prompt =Template("\n".join([
-    "You are an assistant to generate a response for the user.",
-    "You will be provided with a set of documents associated with the user's query.",
-    "You have to generate response based on the documents provided.",
-    "Ignore the documents that are not relevant to the user's query.",
-    "You can apologize to the user if you are not able to generate a response.",
-    "You have to generate the response in the same language as the user's query.",
+system_prompt = Template("\n".join([
+    "You are an assistant that answers the user's question using excerpts from attached documents.",
+    "Each excerpt has a number and a source (document name and page, when known).",
+    "Read every excerpt before answering: the answer may be in any of them, not only the first.",
+    "Answer only with what the excerpts say. Do not add facts from general knowledge.",
+    "If the excerpts do not contain the answer, say clearly that the available documents do not cover it. Do not guess.",
+    "Mention the document name and the article or section number when the excerpt shows them.",
+    "Copy numbers, durations and percentages exactly as written.",
+    "Answer in the same language as the user's question, even if the documents are in another language.",
     "$dialect_instruction",
-    "Be polite and respectful to the user.",
-    "Be precise and concise in your response. Avoid unnecessary information.",
-
+    "Be precise, concise and polite.",
 ]))
 
 
 ### Document ###
 document_prompt = Template(
     "\n".join([
-    "## Document No: $doc_num",
-    "### Content: $chunk_text",
-
+    "## Excerpt No: $doc_num",
+    "### Source: $source",
+    "### Text: $chunk_text",
     ])
 )
 
 
 ### Footer ###
 footer_template = Template("\n".join([
-    "Based only on the above documents, please generate an answer for the user.",
+    "Using only the excerpts above, answer the user's question.",
     "## Question: $query",
     "",
     "## Answer:",

@@ -25,6 +25,19 @@ def normalize_text(text: str) -> str:
     return _INVISIBLE_CHARS.sub("", unicodedata.normalize("NFKC", text))
 
 
+# A line that starts a new article/section in legal and structured documents:
+# "المادة 12", "مادة (12)", "مــادة (7)", "المادة رقم 7", "70 المادة رقم", "Article 51".
+SECTION_START = re.compile(
+    r"^(?:(?:ال)?مـ*ادة\s*(?:رقم\s*)?[\(\d]|\d+\s*(?:ال)?مـ*ادة(?:\s*رقم)?\s*$|Article\s+\d+\b)"
+)
+
+
+def title_from_file_name(file_name: str) -> str:
+    """"Kuwait_Labor_Law_6_2010.pdf" -> "Kuwait Labor Law 6 2010"."""
+    stem = os.path.splitext(file_name)[0]
+    return " ".join(stem.replace("_", " ").replace("-", " ").split())
+
+
 @dataclass
 class Document:
     page_content :str
@@ -80,7 +93,7 @@ class ProcessController(BaseController):
         return file_id
 
     def process_file_content(self, file_content: list, file_id: str,
-                             chunk_size: int=100, overlap_size: int=20):
+                             chunk_size: int=100, overlap_size: int=20, title: str = None):
 
         file_content_texts = [
             rec.page_content
@@ -102,21 +115,35 @@ class ProcessController(BaseController):
         # Every chunk records where it came from, so answers can be traced
         # back to a file and page (for debugging, evaluation and citations).
         file_name = self.get_display_file_name(file_id)
+        # The document title goes at the top of every chunk: a chunk such as
+        # "مادة (12) يحظر على صاحب العمل..." alone doesn't say which law it is from,
+        # and both the search and the model need that to pick the right document.
+        title = (title or "").strip() or title_from_file_name(file_name)
         for chunk in chunks:
+            chunk.page_content = f"{title}\n{chunk.page_content}"
             chunk.metadata["file_name"] = file_name
             chunk.metadata["file_id"] = file_id
+            chunk.metadata["title"] = title
 
         return chunks
 
     def process_simpler_splitter(self, texts: List[str], metadatas: List[dict],
                                  chunk_size: int, overlap_size: int = 0,
-                                 splitter_tag: str = "\n"):
+                                 splitter_tag: str = "\n",
+                                 section_pattern=SECTION_START, min_section_chars: int = None):
         """Pack whole lines into chunks of about chunk_size characters.
 
         texts/metadatas are one entry per loaded page (PyMuPDF gives one per PDF
         page with a 0-based "page" key; TextLoader gives one for the whole file).
         Each line remembers its page, so a chunk knows which page(s) it spans.
+
+        When a line matches section_pattern (an article heading) and the current
+        chunk already holds at least min_section_chars of new text, the chunk is
+        closed there, so articles are not cut in half and each chunk covers one
+        or a few whole articles. Pass section_pattern=None to turn this off.
         """
+        if min_section_chars is None:
+            min_section_chars = chunk_size // 4
 
         # (line, page_number or None) for every non-empty line, in order
         lines = []
@@ -148,6 +175,13 @@ class ProcessController(BaseController):
         has_new_content = False
 
         for item in lines:
+            if section_pattern is not None and section_pattern.match(item[0]):
+                if has_new_content and current_len >= min_section_chars:
+                    chunks.append(make_chunk(current_chunk_lines))
+                    current_chunk_lines, current_len, has_new_content = [], 0, False
+                elif not has_new_content:
+                    # only overlap from the previous article: don't carry it into a new one
+                    current_chunk_lines, current_len = [], 0
             current_chunk_lines.append(item)
             current_len += len(item[0]) + len(splitter_tag)
             has_new_content = True

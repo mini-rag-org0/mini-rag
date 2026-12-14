@@ -123,6 +123,26 @@ def main():
     names = [f["file_name"] for f in c.get(f"/api/v1/data/files/{PROJECT}", headers=KEY).json()["files"]]
     check("other files untouched", names == ["Notes.txt", "NotProcessed.pdf"], f"({names})")
 
+
+    # Upload with a title -> stored, listed, and written at the top of each chunk
+    r = c.post(f"/api/v1/data/upload/{PROJECT}", headers=KEY, data={"title": "قانون الاختبار رقم 1"},
+               files={"file": ("rules.txt", "مادة (1)\nيحظر حجز جواز السفر.".encode("utf-8"), "text/plain")})
+    check("upload with title -> 200", r.status_code == 200, f"(got {r.status_code}: {r.text[:120]})")
+    listed = {f["file_name"]: f for f in c.get(f"/api/v1/data/files/{PROJECT}", headers=KEY).json()["files"]}
+    check("title shown in the file list", listed.get("rules.txt", {}).get("title") == "قانون الاختبار رقم 1")
+    stored = listed.get("rules.txt", {}).get("stored_name")
+    r = c.post(f"/api/v1/data/process/{PROJECT}", headers=KEY,
+               json={"file_id": stored, "chunk_size": 500, "overlap_size": 0, "do_reset": 0})
+    check("process the titled file -> 200", r.status_code == 200, f"(got {r.status_code}: {r.text[:120]})")
+
+    async def chunk_texts(asset_id):
+        async with db() as s:
+            return (await s.execute(text("SELECT chunk_text FROM chunks WHERE chunk_asset_id = :a"),
+                                    {"a": asset_id})).scalars().all()
+    texts = loop.run_until_complete(chunk_texts(listed.get("rules.txt", {}).get("asset_id")))
+    check("chunk starts with the title", bool(texts) and texts[0].split("\n")[0] == "قانون الاختبار رقم 1",
+          f"({texts[:1]})")
+
     loop.run_until_complete(engine.dispose())
     loop.close()
     shutil.rmtree(ProjectController().get_project_path(project_id=PROJECT), ignore_errors=True)

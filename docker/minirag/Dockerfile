@@ -32,4 +32,6 @@ RUN chmod +x /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
 
 # Command to run the application
-CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "4"]
+# UVICORN_WORKERS (default 2): each worker holds its own copy of the app (~180 MB),
+# and the server has 2 cores / 2 GB RAM, so 4 workers left almost no free memory.
+CMD ["sh", "-c", "exec uvicorn main:app --host 0.0.0.0 --port 8000 --workers ${UVICORN_WORKERS:-2}"]

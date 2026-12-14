@@ -124,6 +124,7 @@ class NLPController(BaseController):
             sources.append({
                 "rank": rank,
                 "file_name": meta.get("file_name"),
+                "title": meta.get("title"),
                 "page_start": meta.get("page_start"),
                 "page_end": meta.get("page_end"),
                 "score": round(float(doc.score), 4),
@@ -133,11 +134,21 @@ class NLPController(BaseController):
     @staticmethod
     def format_source_label(source: dict) -> str:
         """e.g. "policy.pdf (p. 3-4)" or "notes.txt"."""
-        name = source.get("file_name") or "unknown file"
+        name = source.get("title") or source.get("file_name") or "unknown file"
         start, end = source.get("page_start"), source.get("page_end")
         if start is None:
             return name
         return f"{name} (p. {start})" if start == end else f"{name} (p. {start}-{end})"
+
+    @staticmethod
+    def detect_language_instruction(query: str) -> str:
+        """Reply in the question's language. Without this the model followed the
+        Arabic system prompt and documents and answered English questions in Arabic."""
+        letters = [c for c in query if c.isalpha()]
+        latin = sum("a" <= c.lower() <= "z" for c in letters)
+        if letters and latin / len(letters) > 0.5:
+            return "Answer in English."
+        return "أجب باللغة العربية."
 
     async def answer_rag_question(self, project:Project, query: str, limit: int = 10, chat_history: list = None, language_instruction: str = None):
 
@@ -194,10 +205,14 @@ class NLPController(BaseController):
         documents_prompts = "\n".join([
             self.template_parser.get("rag", "document_prompt", {
                     "doc_num": idx + 1,
+                    "source": self.format_source_label(src),
                     "chunk_text": self.generation_client.process_text(doc.text),
             })
-            for idx, doc in enumerate(retrieved_documents)
+            for idx, (doc, src) in enumerate(zip(retrieved_documents, sources))
         ])
+
+        if not language_instruction:
+            language_instruction = self.detect_language_instruction(query)
 
         footer_prompt = self.template_parser.get("rag","footer_template",{
             "query": f"{language_instruction}\n{query}" if language_instruction else query

@@ -43,6 +43,11 @@ class OpenAIProvider(LLMInterface):
         self.embedding_size = embedding_size
 
 
+    @staticmethod
+    def is_reasoning_model(model_id: str) -> bool:
+        m = (model_id or "").lower()
+        return m.startswith(("gpt-5", "o1", "o3", "o4"))
+
     def process_text(self, text: str):
         return text.strip()
 
@@ -69,12 +74,14 @@ class OpenAIProvider(LLMInterface):
             self.construct_prompt(prompt=prompt, role = OpenAIEnum.USER.value)
         )
 
-        response = await self.client.chat.completions.create(
-            model = self.generation_model_id,
-            messages= messages,
-            max_tokens= max_output_tokens,
-            temperature= temperature
-        )
+        params = {"model": self.generation_model_id, "messages": messages}
+        if self.is_reasoning_model(self.generation_model_id):
+            # gpt-5.x / o-series: only the default temperature, and a different token parameter
+            params["max_completion_tokens"] = max_output_tokens
+        else:
+            params["max_tokens"] = max_output_tokens
+            params["temperature"] = temperature
+        response = await self.client.chat.completions.create(**params)
 
         
         if not response or not response.choices or len(response.choices)==0 or not response.choices[0].message:
@@ -98,10 +105,12 @@ class OpenAIProvider(LLMInterface):
             self.logger.error("Embedding model for OpenAI was not set")
             return None
         
-        response = await self.client.embeddings.create(
-            model = self.embedding_model_id,
-            input = text,
-        )
+        params = {"model": self.embedding_model_id, "input": text}
+        # text-embedding-3-* can return fewer dimensions than their default, so the
+        # larger, more accurate model still fits the existing 1536-size vector table.
+        if self.embedding_model_id.startswith("text-embedding-3") and self.embedding_size:
+            params["dimensions"] = int(self.embedding_size)
+        response = await self.client.embeddings.create(**params)
 
         if not response or not response.data or len(response.data) == 0 or not response.data[0].embedding:
             self.logger.error("Error while embedding text with OpenAI")

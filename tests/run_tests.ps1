@@ -19,6 +19,7 @@ try {
     Invoke-TestFile "1) Security (API key, docs, WhatsApp signature)" "test_security.py"
     Invoke-TestFile "2) Bug fixes (config, splitter, Cohere roles, templates)" "test_bugfixes.py"
     Invoke-TestFile "3) Sources (file + page on every chunk and answer)" "test_sources.py"
+    Invoke-TestFile "3b) Quality (article chunks, titles, reply language, model params)" "test_quality.py"
 
     docker info *> $null
     if ($LASTEXITCODE -eq 0) {
