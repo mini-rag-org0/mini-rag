@@ -71,7 +71,8 @@ def is_english(text: str) -> bool:
 
 def score_answer(q, row):
     na = norm(row["answer"])
-    row["refused"] = any(norm(m) in na for m in REFUSAL_MARKERS)
+    # whole words only: "ما في" must not match inside "اما في شهر رمضان"
+    row["refused"] = any(f" {norm(m)} " in f" {na} " for m in REFUSAL_MARKERS)
     if q.get("unanswerable"):
         row["answer_ok"] = row["refused"]
     else:

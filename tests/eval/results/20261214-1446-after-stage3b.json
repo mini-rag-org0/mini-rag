@@ -6,7 +6,7 @@
   "mrr": 0.772,
   "answer_correct": "32/34 (94%)",
   "refused_when_not_in_docs": "4/4 (100%)",
-  "refused_wrongly": "3/34 (8%)",
+  "refused_wrongly": "2/34 (5%)",
   "english_reply_to_english": "4/4 (100%)",
   "avg_seconds": 3.2
  },
@@ -306,7 +306,7 @@
     "Kuwait_Labor_Law_6_2010_AR.pdf p.3",
     "Kuwait_Labor_Law_6_2010_AR.pdf p.9"
    ],
-   "refused": true,
+   "refused": false,
    "missing": [],
    "answer_ok": true,
    "seconds": 3.4
