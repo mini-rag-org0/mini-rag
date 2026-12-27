@@ -67,6 +67,14 @@ check("a one-sentence article gets its own chunk",
       [c.page_content.split("\n")[0] for c in pc.process_simpler_splitter([oneline], [{}], chunk_size=1000, overlap_size=150)],
       ["مادة (21)", "مادة (22)"])
 
+items = "\n".join(["مادة (14)", body, body, "- إجازة سنوية: 30 يوماً", "- إجازة مرضية: 15 يوماً", "- إجازة طارئة: 6 أيام",
+                   "مادة (15)", body])
+it = pc.process_simpler_splitter([items], [{}], chunk_size=1000, overlap_size=150)
+check("short list items stay with their article", ("إجازة طارئة" in it[0].page_content, it[1].page_content.split("\n")[0]),
+      (True, "مادة (15)"))
+check("WhatsApp: short dialect Arabic stays Arabic", NLPController.detect_language_instruction("شلون الاجازة"),
+      "أجب باللغة العربية.")
+
 tiny = "\n".join(["مادة (1)", "قصير.", "مادة (2)", "قصير أيضاً.", "مادة (3)", body])
 small = pc.process_simpler_splitter([tiny], [{}], chunk_size=1000, overlap_size=150)
 check("very short articles are merged, not one tiny chunk each", len(small), 1)

@@ -64,7 +64,7 @@ class ProjectModel(BaseDataModel):
                     total_pages +=1
 
                 query = select(Project).offset((page - 1) * page_size).limit(page_size)
-                projects = await session.execute(query).scalars().all()
+                projects = (await session.execute(query)).scalars().all()
 
                 return projects,total_pages
     

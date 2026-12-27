@@ -6,7 +6,6 @@ from services.whatsapp_service import WhatsAppService
 from models.ProjectModel import ProjectModel
 from models.ChatModel import ChatModel
 from controllers import NLPController
-from langdetect import detect
 import logging
 import hmac
 import json
@@ -50,12 +49,9 @@ async def process_whatsapp_message(app, phone_number: str, message_text: str):
         phone_number_id=setting.WHATSAPP_PHONE_NUMBER_ID
     )
 
-    # Detect language for NLP instruction
-    try:
-        detected_lang = detect(message_text)
-        language_instruction = "Please answer in Arabic." if detected_lang == 'ar' else "Please answer in English."
-    except Exception:
-        language_instruction = "Please answer in Arabic."
+    # Reply in the message's language. Counts Arabic vs Latin letters: langdetect
+    # often took short or dialect Arabic for Persian/Urdu and answered in English.
+    language_instruction = NLPController.detect_language_instruction(message_text)
 
     # Fetch Chat History
     db_messages = await chat_model.get_recent_messages(

@@ -32,6 +32,13 @@ SECTION_START = re.compile(
 )
 
 
+# "الباب السادس", "الفصل الأول", "Chapter 3": the start of a block of headings
+CHAPTER_START = re.compile(
+    r"^(?:الباب|الفصل|الفرع|القسم)\s+(?:ال[أا]ول|الثاني|الثالث|الرابع|الخامس|السادس|السابع|الثامن|التاسع|العاشر|الحادي|تمهيدي)"
+    r"|^(?:Chapter|CHAPTER|Section|SECTION|Part|PART)\s+[\dIVXLC]+\b"
+)
+
+
 def is_heading_line(line: str) -> bool:
     """A short title-like line: no sentence punctuation at the end, not an article heading."""
     line = line.strip()
@@ -193,6 +200,10 @@ class ProcessController(BaseController):
                     while (len(carry) < 4 and len(current_chunk_lines) > len(carry) + 1
                            and is_heading_line(current_chunk_lines[-1 - len(carry)][0])):
                         carry.insert(0, current_chunk_lines[-1 - len(carry)])
+                    # Carry only from a chapter marker on. Short last lines of an
+                    # article (list items, amounts) must stay with their article.
+                    first = next((i for i, (ln, _) in enumerate(carry) if CHAPTER_START.match(ln)), None)
+                    carry = carry[first:] if first is not None else []
                     if carry:
                         current_chunk_lines = current_chunk_lines[:-len(carry)]
                     chunks.append(make_chunk(current_chunk_lines))

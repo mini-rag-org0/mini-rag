@@ -301,6 +301,11 @@ class PGVectorProvider(VectorDBInterface):
                                     f'{PgVectorTableSchemeEnums.CHUNK_ID.value}) '
                                     f'VALUES (:text, :vector, :metadata, :chunk_id)')
                     
+                    # indexing without do_reset must not add a second vector per chunk
+                    await session.execute(
+                        sql_text(f'DELETE FROM {collection_name} '
+                                 f'WHERE {PgVectorTableSchemeEnums.CHUNK_ID.value} = ANY(:ids)'),
+                        {"ids": list(batch_record_ids)})
                     await session.execute(batch_insert_sql, values)
 
         await self.create_vector_index(collection_name=collection_name)

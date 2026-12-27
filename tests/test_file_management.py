@@ -143,6 +143,27 @@ def main():
     check("chunk starts with the title", bool(texts) and texts[0].split("\n")[0] == "قانون الاختبار رقم 1",
           f"({texts[:1]})")
 
+    # Processing ONE file with do_reset=1 must not touch the other files
+    rules_id = listed.get("rules.txt", {}).get("asset_id")
+    r = c.post(f"/api/v1/data/process/{PROJECT}", headers=KEY,
+               json={"file_id": str(rules_id), "chunk_size": 500, "overlap_size": 0, "do_reset": 1})
+    check("process by the asset_id that upload returns -> 200", r.status_code == 200, f"(got {r.status_code}: {r.text[:120]})")
+    again = {f["file_name"]: f["chunks"] for f in c.get(f"/api/v1/data/files/{PROJECT}", headers=KEY).json()["files"]}
+    check("single-file reset keeps other files' chunks", again.get("Notes.txt") == 2, f"({again})")
+    check("reprocessing a file doesn't duplicate its chunks", again.get("rules.txt") == 1, f"({again})")
+
+    async def reindex_same_ids():
+        p = PGVectorProvider(db_client=db, default_vector_size=4, distance_method="cosine", index_threshold=100)
+        name = f"collection_4_{PROJECT}"
+        async with db() as s:
+            ids_now = (await s.execute(text("SELECT chunk_id FROM chunks ORDER BY chunk_id"))).scalars().all()
+        for _ in range(2):
+            await p.insert_many(name, texts=["x"] * len(ids_now), vectors=[[1.0, 0.1, 0.5, 0.2]] * len(ids_now),
+                                metadata=[{} for _ in ids_now], record_ids=list(ids_now))
+        return len(ids_now), await count_vectors(db)
+    n, vectors = loop.run_until_complete(reindex_same_ids())
+    check("indexing the same chunks twice keeps one vector each", n == vectors, f"(chunks {n}, vectors {vectors})")
+
     loop.run_until_complete(engine.dispose())
     loop.close()
     shutil.rmtree(ProjectController().get_project_path(project_id=PROJECT), ignore_errors=True)

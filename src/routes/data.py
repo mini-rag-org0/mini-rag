@@ -136,6 +136,12 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
              asset_name= process_request.file_id
         )
 
+        # /upload answers with the numeric asset_id, so accept that too
+        if asset_record is None and process_request.file_id.isdigit():
+            candidate = await asset_model.get_asset_by_id(asset_id=int(process_request.file_id))
+            if candidate is not None and candidate.asset_project_id == project.project_id:
+                asset_record = candidate
+
         if asset_record is None:
             return JSONResponse(
                 status_code=status.HTTP_400_BAD_REQUEST,
@@ -182,7 +188,9 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
         )
 
 
-    if do_reset ==1:
+    # Reset the whole project only when the whole project is processed. With a
+    # file_id, only that file's chunks are replaced (below), never the others.
+    if do_reset ==1 and not process_request.file_id:
             #delete associated vectors collection
             collection_name = nlp_controller.create_collection_name(project_id=project.project_id)
             _ = await request.app.vectordb_client.delete_collection(collection_name=collection_name)
@@ -230,8 +238,11 @@ async def process_endpoint(project_id: int, process_request: ProccessRequest,
             for i, chunk in enumerate(file_chunks)
 
         ]
-        
-        
+
+        # Replace this file's earlier chunks (their vectors go with them), so
+        # processing a file again never stores it twice. Done only after the new
+        # chunks were produced, so a failed file keeps what it had.
+        await chunk_model.delete_chunks_by_asset_id(asset_id=asset_id)
 
         no_records +=await chunk_model.insert_many_chunks(chunks= file_chunks_records)
         no_files +=1
