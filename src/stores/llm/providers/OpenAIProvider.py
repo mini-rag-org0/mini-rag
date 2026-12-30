@@ -1,6 +1,7 @@
 from ..LLMInterface import LLMInterface
 from ..LLMEnums import OpenAIEnum
-from openai import AsyncOpenAI
+from openai import AsyncOpenAI, RateLimitError
+import asyncio
 import logging
 from typing import List, Union
 
@@ -26,7 +27,9 @@ class OpenAIProvider(LLMInterface):
         self.client = AsyncOpenAI(
             api_key= self.api_key,
             base_url=  self.api_url if self.api_url and len(self.api_url) else None,
-            default_headers={"ngrok-skip-browser-warning": "true"}
+            default_headers={"ngrok-skip-browser-warning": "true"},
+            # free tiers answer 429 often; the client waits and retries
+            max_retries=8
         )
 
         self.enums = OpenAIEnum
@@ -108,9 +111,19 @@ class OpenAIProvider(LLMInterface):
         params = {"model": self.embedding_model_id, "input": text}
         # text-embedding-3-* can return fewer dimensions than their default, so the
         # larger, more accurate model still fits the existing 1536-size vector table.
-        if self.embedding_model_id.startswith("text-embedding-3") and self.embedding_size:
+        if self.embedding_model_id.startswith(("text-embedding-3", "gemini-embedding")) and self.embedding_size:
             params["dimensions"] = int(self.embedding_size)
-        response = await self.client.embeddings.create(**params)
+        # Indexing sends batches. On a per-minute token limit, wait for the next
+        # minute instead of failing the whole run. A single question fails fast.
+        for attempt in range(6):
+            try:
+                response = await self.client.embeddings.create(**params)
+                break
+            except RateLimitError:
+                if len(text) == 1 or attempt == 5:
+                    raise
+                self.logger.warning("Embedding rate limit reached, waiting 30s")
+                await asyncio.sleep(30)
 
         if not response or not response.data or len(response.data) == 0 or not response.data[0].embedding:
             self.logger.error("Error while embedding text with OpenAI")
