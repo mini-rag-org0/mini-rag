@@ -63,7 +63,9 @@ class Setting(BaseSettings):
     WHATSAPP_APP_SECRET: Optional[str] = None  # Meta App Secret, used to verify webhook signatures
     WHATSAPP_SHOW_SOURCES: bool = False  # append file/page sources to WhatsApp replies
 
-    model_config = SettingsConfigDict(env_file=".env")
+    # extra="ignore": the image also carries src/.env, and an old or renamed key there
+    # must not stop the app from starting.
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
 @lru_cache()
