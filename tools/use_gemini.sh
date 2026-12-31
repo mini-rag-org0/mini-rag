@@ -32,13 +32,15 @@ new = {
     "GENERATION_MODEL_ID": "gemini-3.5-flash-lite",
     "EMBEDDING_MODEL_ID": "gemini-embedding-001",
     # 768 keeps the OpenAI index (1536) untouched in its own tables
-    "EMBEDDING_MODEL_SIZE": "768",
+    "EMBEDDING_SIZE": "768",
 }
 out, seen = [], set()
 for line in open(path, encoding="utf-8").read().splitlines():
     name = line.split("=", 1)[0].strip()
     if name == "GENERATION_BACEND":
         name = "GENERATION_BACKEND"
+    if name == "EMBEDDING_MODEL_SIZE":
+        continue
     if name in new and "=" in line:
         if name not in seen:
             out.append('%s="%s"' % (name, new[name]))
